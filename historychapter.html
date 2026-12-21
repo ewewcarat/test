@@ -1,0 +1,930 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="utf-8">
+<title>歷史篇章｜千年拾遺</title>
+
+<style>
+
+/* 全站設定 */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background-color: #1E1D1C;
+    color: #E9E0D5;
+    font-family: Georgia, "Noto Serif TC", serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* 導覽列 */
+
+header {
+    background-color: #211F1D;
+    padding: 22px 5%;
+    border-bottom: 1px solid #71402F;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 {
+    color: #D66C48;
+    letter-spacing: 4px;
+    margin: 0;
+}
+
+nav a {
+    color: #C6B9A9;
+    margin-left: 25px;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+nav a:hover {
+    color: #E47B50;
+}
+
+/* 頁面主視覺 */
+
+.hero {
+    padding: 90px 10%;
+    text-align: center;
+    background:
+        linear-gradient(rgba(20,18,17,0.65),
+        rgba(20,18,17,0.9)),
+        url("images/history-hero.jpg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero span {
+    color: #D66C48;
+    letter-spacing: 5px;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    letter-spacing: 12px;
+    margin: 25px 0;
+}
+
+.hero p {
+    color: #C7B9A8;
+    line-height: 2;
+    letter-spacing: 2px;
+}
+
+/* 章節導覽 */
+
+.chapter-nav {
+    background-color: #292522;
+    padding: 25px 5%;
+    text-align: center;
+    border-bottom: 1px solid #754334;
+}
+
+.chapter-nav a {
+    display: inline-block;
+    color: #C6B9A9;
+    margin: 8px 20px;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.chapter-nav a:hover {
+    color: #E4774D;
+}
+
+/* 通用章節設定 */
+
+.chapter {
+    padding: 75px 8%;
+    border-bottom: 1px solid #51463D;
+}
+
+.chapter-label {
+    color: #D66C48;
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+
+.chapter h2 {
+    font-size: 36px;
+    letter-spacing: 6px;
+    margin: 15px 0;
+}
+
+.chapter-intro {
+    color: #BEB2A5;
+    line-height: 2;
+    max-width: 750px;
+    font-size: 14px;
+}
+
+/* 主要圖片 */
+
+.chapter-image {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    margin: 30px 0;
+    border: 1px solid #75503B;
+}
+
+/* 故事內容 */
+
+.story {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    margin-top: 35px;
+}
+
+.story img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border: 1px solid #75503B;
+}
+
+.story-text h3 {
+    color: #E0AD7D;
+    font-size: 26px;
+    letter-spacing: 4px;
+}
+
+.story-text p {
+    color: #C7B9A8;
+    font-size: 14px;
+    line-height: 2.2;
+}
+
+/* 歷史事件時間線 */
+
+.event-timeline {
+    border-left: 1px solid #A15B3C;
+    margin: 40px 0 20px 12px;
+    padding-left: 30px;
+}
+
+.event {
+    position: relative;
+    padding-bottom: 35px;
+}
+
+.event::before {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #D66C48;
+    left: -36px;
+    top: 5px;
+}
+
+.event span {
+    color: #D66C48;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.event h3 {
+    margin: 10px 0;
+    letter-spacing: 3px;
+}
+
+.event p {
+    color: #BEB2A5;
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* 重要知識卡 */
+
+.fact-box {
+    background-color: #292522;
+    border: 1px solid #754334;
+    padding: 25px;
+    margin-top: 30px;
+    line-height: 2;
+}
+
+.fact-box h3 {
+    color: #D66C48;
+    letter-spacing: 3px;
+}
+
+.fact-box p {
+    color: #C7B9A8;
+    font-size: 14px;
+}
+
+/* 章節連結 */
+
+.more {
+    display: inline-block;
+    color: #E4774D;
+    border-bottom: 1px solid #E4774D;
+    padding-bottom: 7px;
+    margin-top: 20px;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+/* 底部探索區 */
+
+.next {
+    background-color: #292522;
+    text-align: center;
+    padding: 70px 10%;
+}
+
+.next h2 {
+    letter-spacing: 5px;
+}
+
+.next p {
+    color: #BEB2A5;
+    line-height: 2;
+}
+
+.next a {
+    display: inline-block;
+    margin: 15px;
+    color: #E4774D;
+    border: 1px solid #92533B;
+    padding: 13px 25px;
+}
+
+/* 頁尾 */
+
+footer {
+    background-color: #171615;
+    border-top: 1px solid #754334;
+    text-align: center;
+    padding: 35px;
+    color: #A99B8A;
+    letter-spacing: 3px;
+}
+
+footer a {
+    color: #D66C48;
+}
+
+/* 手機版 */
+
+@media (max-width: 700px) {
+
+    header {
+        display: block;
+    }
+
+    nav {
+        margin-top: 20px;
+    }
+
+    nav a {
+        margin: 5px;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .chapter h2 {
+        font-size: 27px;
+    }
+
+    .story {
+        grid-template-columns: 1fr;
+    }
+
+    .chapter-image {
+        height: 230px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- 導覽列 -->
+
+<header id="top">
+
+    <h2>千年拾遺.</h2>
+
+    <nav>
+
+        <a href="historyhome.html">首頁</a>
+
+        <a href="historychapter.html">歷史篇章</a>
+
+        <a href="historymystery.html">未解之謎</a>
+
+    </nav>
+
+</header>
+
+
+
+<!-- 頁面主視覺 -->
+
+<div class="hero">
+
+    <span>CHAPTER / HISTORICAL ARCHIVE</span>
+
+    <h1>歷史篇章</h1>
+
+    <p>
+        HISTORY IS THE MEMORY OF TIME
+        <br>
+        從帝國的崛起到王朝的落幕，
+        <br>
+        走進歷史，探索每一個改變時代的瞬間。
+    </p>
+
+</div>
+
+
+
+<!-- 章節書籤導覽 -->
+
+<div class="chapter-nav">
+
+    <a href="#chapter1">01 帝國的誕生</a>
+
+    <a href="#chapter2">02 盛世的光輝</a>
+
+    <a href="#chapter3">03 王朝的更迭</a>
+
+    <a href="#chapter4">04 最後的帝國</a>
+
+</div>
+
+
+
+<!-- 第一章：秦漢 -->
+
+<section class="chapter" id="chapter1">
+
+    <span class="chapter-label">
+        CHAPTER 01 / 
+    </span>
+
+    <h2>帝國的誕生</h2>
+
+    <p class="chapter-intro">
+        從戰國時期的群雄爭霸，到秦始皇完成六國統一，
+        中國歷史迎來了第一個大一統帝國。
+        然而，秦朝的興起與滅亡，也為另一個王朝的誕生揭開序幕。
+    </p>
+	
+    <!-- 帝國的重生 -->
+
+    <div class="story">
+
+        <img src="QinShiHuang.jpg">
+
+
+        <div class="story-text">
+
+            <span class="chapter-label">
+                HISTORICAL STORY
+            </span>
+
+            <h3>帝國的重生</h3>
+
+            <p>
+                西元前221年，秦王嬴政完成六國統一，
+                建立中國歷史上第一個大一統帝國，
+                並自稱始皇帝。
+            </p>
+
+            <p>
+                然而，秦朝統治時間並不長久。
+                秦始皇去世後，秦朝內部局勢動盪，
+                加上各地起義與反秦勢力興起，
+                最終於西元前206年滅亡。
+            </p>
+
+            <p>
+                秦朝滅亡後，劉邦與項羽展開楚漢相爭。
+                西元前202年，劉邦建立漢朝，
+                開啟中國歷史上另一個重要的帝國時代。
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- 歷史事件時間線 -->
+
+    <div class="event-timeline">
+
+        <div class="event">
+
+            <span>221 BCE</span>
+
+            <h3>秦統一六國</h3>
+
+            <p>
+                秦王嬴政完成統一，建立秦朝，
+                推行郡縣制及文字、度量衡等制度的統一。
+            </p>
+
+        </div>
+
+
+        <div class="event">
+
+            <span>209 BCE</span>
+
+            <h3>陳勝、吳廣起義</h3>
+
+            <p>
+                秦末民變爆發，成為反秦勢力興起的重要開端。
+            </p>
+
+        </div>
+
+
+        <div class="event">
+
+            <span>206 BCE</span>
+
+            <h3>秦朝滅亡</h3>
+
+            <p>
+                劉邦進入關中，秦王子嬰投降，
+                秦朝正式滅亡。
+            </p>
+
+        </div>
+
+
+        <div class="event">
+
+            <span>202 BCE</span>
+
+            <h3>漢朝建立</h3>
+
+            <p>
+                劉邦擊敗項羽後建立漢朝，
+                定都長安，史稱西漢。
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="fact-box">
+
+        <h3>HISTORY NOTE / 歷史小知識</h3>
+
+        <p>
+            秦朝雖然存在時間短暫，
+            卻建立了影響後世深遠的中央集權制度。
+            其中，郡縣制及文字、度量衡的統一，
+            都是秦朝重要的歷史成就。
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- 第二章：唐宋 -->
+
+<section class="chapter" id="chapter2">
+
+    <span class="chapter-label">
+        CHAPTER 02 / 
+    </span>
+
+    <h2>盛世之下</h2>
+
+    <p class="chapter-intro">
+        經歷長時間的政權更迭後，
+        中國歷史再次迎來文化、經濟與科技蓬勃發展的時期。
+        從唐朝的國際交流，到宋朝的商業繁榮，
+        展現出不同時代的精彩面貌。
+    </p>
+
+    <div class="story">
+
+        <img src="CommerceSong.jpeg">
+
+
+        <div class="story-text">
+
+            <span class="chapter-label">
+                CULTURE & DEVELOPMENT
+            </span>
+
+            <h3>繁華盛世</h3>
+
+            <p>
+                唐朝建立於西元618年，
+                在唐太宗、唐玄宗等時期，
+                國家逐漸發展，文化與對外交流十分興盛。
+            </p>
+
+            <p>
+                長安成為當時重要的國際都市，
+                吸引許多外國商人、使節及文化交流者。
+            </p>
+
+            <p>
+                進入宋朝後，商業活動更加活躍，
+                城市經濟、印刷術及航海技術等方面
+                也有重要發展。
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="event-timeline">
+
+        <div class="event">
+
+            <span>618</span>
+
+            <h3>唐朝建立</h3>
+
+            <p>
+                李淵建立唐朝，定都長安。
+            </p>
+
+        </div>
+
+
+        <div class="event">
+
+            <span>626</span>
+
+            <h3>貞觀之治</h3>
+
+            <p>
+                唐太宗即位，推動政治與經濟發展，
+                開創唐朝重要的盛世時期。
+            </p>
+
+        </div>
+
+
+        <div class="event">
+
+            <span>960</span>
+
+            <h3>宋朝建立</h3>
+
+            <p>
+                趙匡胤建立宋朝，結束五代十國的主要分裂局面。
+            </p>
+
+        </div>
+
+
+        <div class="event">
+
+            <span>1279</span>
+
+            <h3>南宋滅亡</h3>
+
+            <p>
+                元軍取得崖山海戰勝利，
+                南宋正式結束。
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="fact-box">
+
+        <h3>HISTORY NOTE / 歷史小知識</h3>
+
+        <p>
+            宋朝時期，活字印刷術由畢昇發明，
+            促進書籍印製與知識傳播。
+            這也是中國古代科技史的重要成就。
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- 第三章：元明 -->
+
+<section class="chapter" id="chapter3">
+
+    <span class="chapter-label">
+        CHAPTER 03 / THE CHANGE OF DYNASTIES
+    </span>
+
+    <h2>王朝更迭</h2>
+
+    <p class="chapter-intro">
+        歷史從未停止變化。
+        元朝的建立改變了中國的政治格局，
+        而明朝的出現，又開啟了另一個新的時代。
+    </p>
+
+    <div class="story">
+
+        <img src="min.jpg">
+
+
+        <div class="story-text">
+
+            <span class="chapter-label">
+                DYNASTY TRANSFORMATION
+            </span>
+
+            <h3>改朝換代</h3>
+
+            <p>
+                西元1271年，忽必烈建立元朝，
+                並於1279年消滅南宋，
+                完成對中國的統一。
+            </p>
+
+            <p>
+                然而，元朝後期社會動盪，
+                各地起義不斷。
+                西元1368年，朱元璋建立明朝，
+                定都南京，元朝在中原的統治結束。
+            </p>
+
+            <p>
+                明朝後來遷都北京，
+                留下紫禁城等重要建築，
+                也成為中國歷史上重要的王朝之一。
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="event-timeline">
+
+        <div class="event">
+
+            <span>1271</span>
+
+            <h3>元朝建立</h3>
+
+            <p>
+                忽必烈定國號為大元。
+            </p>
+
+        </div>
+
+
+        <div class="event">
+
+            <span>1279</span>
+
+            <h3>元朝統一</h3>
+
+            <p>
+                南宋滅亡，元朝完成統一。
+            </p>
+
+        </div>
+
+
+        <div class="event">
+
+            <span>1368</span>
+
+            <h3>明朝建立</h3>
+
+            <p>
+                朱元璋建立明朝，元朝退出中原。
+            </p>
+
+        </div>
+
+
+        <div class="event">
+
+            <span>1421</span>
+
+            <h3>明朝遷都北京</h3>
+
+            <p>
+                明成祖時期，北京正式成為明朝首都。
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- 第四章：清朝 -->
+
+<section class="chapter" id="chapter4">
+
+    <span class="chapter-label">
+        CHAPTER 04 / THE LAST EMPIRE
+    </span>
+
+    <h2>最後的帝國</h2>
+
+    <p class="chapter-intro">
+        清朝是中國歷史上最後一個封建王朝。
+        從早期的國力發展，到近代面臨的內憂外患，
+        中國逐漸走向不同於以往的歷史道路。
+    </p>
+
+    <div class="story">
+
+        <img src="mingqing.jpg">
+
+
+        <div class="story-text">
+
+            <span class="chapter-label">
+                THE END OF AN EMPIRE
+            </span>
+
+            <h3>帝國的落幕</h3>
+
+            <p>
+                西元1644年，清軍入關，
+                清朝逐漸建立對中國的統治。
+            </p>
+
+            <p>
+                清朝前期經歷康熙、雍正、乾隆等皇帝統治，
+                國家疆域與政治制度持續發展。
+            </p>
+
+            <p>
+                然而，進入近代後，
+                清朝面臨外國勢力入侵、政治改革及內部動亂等挑戰。
+                西元1911年，辛亥革命爆發，
+                隔年清帝退位，中國兩千多年的帝制正式結束。
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="event-timeline">
+
+        <div class="event">
+
+            <span>1644</span>
+
+            <h3>清軍入關</h3>
+
+            <p>
+                清軍進入北京，逐漸建立對中國的統治。
+            </p>
+
+        </div>
+
+
+        <div class="event">
+
+            <span>1683</span>
+
+            <h3>清朝統一臺灣</h3>
+
+            <p>
+                清軍攻取臺灣，鄭氏政權結束。
+            </p>
+
+        </div>
+
+
+        <div class="event">
+
+            <span>1840</span>
+
+            <h3>第一次鴉片戰爭</h3>
+
+            <p>
+                清朝與英國爆發戰爭，
+                中國近代史進入重要轉折。
+            </p>
+
+        </div>
+
+
+        <div class="event">
+
+            <span>1912</span>
+
+            <h3>清朝滅亡</h3>
+
+            <p>
+                清帝退位，中華民國成立，
+                帝制時代正式結束。
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="fact-box">
+
+        <h3>HISTORY NOTE / 歷史小知識</h3>
+
+        <p>
+            清朝滅亡後，中國結束了延續兩千多年的帝制，
+            開始進入共和制度的新階段。
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- 前往未解之謎 -->
+
+<section class="next">
+
+    <span class="chapter-label">
+        NEXT CHAPTER / UNSOLVED MYSTERIES
+    </span>
+
+    <h2>歷史的故事，還有更多未知</h2>
+
+    <p>
+        朝代更迭留下了無數文物與歷史記載，
+        但有些謎團至今仍未有完整答案。
+        <br>
+        你準備好探索歷史背後的秘密了嗎？
+    </p>
+
+    <a href="historyhome.html">
+        返回首頁
+    </a>
+
+    <a href="historymystery.html">
+        前往歷史未解之謎 →
+    </a>
+
+</section>
+
+
+
+<!-- 頁尾 -->
+
+<footer>
+
+    <p>千年拾遺</p>
+
+    <p>CHRONICLES OF CHINA</p>
+
+    <a href="#top">BACK TO TOP ↑</a>
+
+</footer>
+
+
+</body>
+
+</html>

@@ -1,0 +1,573 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>明清｜千年拾遺</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #1E1D1C;
+            color: #E8E0D5;
+            font-family: "Noto Serif TC", "Microsoft JhengHei", serif;
+            line-height: 1.8;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* 導覽列 */
+        header {
+            width: 100%;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #49423B;
+        }
+
+        .logo {
+            color: #D66C48;
+            font-size: 24px;
+            letter-spacing: 4px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            gap: 35px;
+        }
+
+        nav a {
+            color: #C8BFB4;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #D66C48;
+        }
+
+        /* 主視覺 */
+        .hero {
+            height: 460px;
+            background:
+                linear-gradient(rgba(20, 18, 16, 0.35), rgba(20, 18, 16, 0.9)),
+                url("images/mingqing.jpg") center/cover no-repeat;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .hero small {
+            color: #D9A17C;
+            letter-spacing: 5px;
+            font-size: 14px;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            letter-spacing: 15px;
+            margin: 15px 0;
+        }
+
+        .hero p {
+            color: #D8CFC3;
+            font-size: 16px;
+            letter-spacing: 3px;
+        }
+
+        /* 主要內容 */
+        .container {
+            width: 84%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        section {
+            padding: 85px 0;
+            border-bottom: 1px solid #49423B;
+        }
+
+        .section-title {
+            margin-bottom: 35px;
+        }
+
+        .section-title small {
+            color: #D66C48;
+            letter-spacing: 4px;
+            font-size: 13px;
+        }
+
+        .section-title h2 {
+            font-size: 30px;
+            letter-spacing: 5px;
+            margin-top: 8px;
+        }
+
+        .section-title p {
+            color: #AFA69A;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .content-text {
+            color: #C8BFB4;
+            font-size: 16px;
+            line-height: 2.2;
+        }
+
+        /* 王朝介紹 */
+        .intro-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 45px;
+            align-items: center;
+        }
+
+        .intro-image img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border: 1px solid #655345;
+        }
+
+        .intro-image p {
+            color: #93877B;
+            font-size: 12px;
+            margin-top: 8px;
+            text-align: right;
+        }
+
+        /* 明朝與清朝 */
+        .period-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .period-card {
+            background-color: #292725;
+            border: 1px solid #51473E;
+            padding: 30px;
+            transition: 0.3s;
+        }
+
+        .period-card:hover {
+            border-color: #C87951;
+            transform: translateY(-5px);
+        }
+
+        .period-card small {
+            color: #D66C48;
+            letter-spacing: 3px;
+        }
+
+        .period-card h3 {
+            font-size: 24px;
+            margin: 10px 0;
+        }
+
+        .period-card .year {
+            color: #D99A70;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .period-card p {
+            color: #BDB3A7;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        /* 歷史時間軸 */
+        .timeline {
+            margin-top: 45px;
+            border-left: 2px solid #9A5C43;
+            padding-left: 35px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 35px;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -43px;
+            top: 8px;
+            width: 14px;
+            height: 14px;
+            background-color: #D66C48;
+            border-radius: 50%;
+        }
+
+        .timeline-item .year {
+            color: #D99A70;
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+
+        .timeline-item h3 {
+            font-size: 19px;
+            margin: 5px 0;
+        }
+
+        .timeline-item p {
+            color: #BDB3A7;
+            font-size: 14px;
+        }
+
+        /* 文化特色 */
+        .culture-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 35px;
+        }
+
+        .culture-card {
+            background-color: #292725;
+            border: 1px solid #51473E;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .culture-card:hover {
+            transform: translateY(-5px);
+            border-color: #C87951;
+        }
+
+        .culture-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+
+        .culture-card .card-content {
+            padding: 22px;
+        }
+
+        .culture-card h3 {
+            color: #D99A70;
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .culture-card p {
+            color: #BDB3A7;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        /* 歷史影響 */
+        .legacy {
+            background-color: #292725;
+            padding: 40px;
+            border-left: 3px solid #D66C48;
+            margin-top: 30px;
+        }
+
+        .legacy p {
+            color: #C8BFB4;
+            line-height: 2.2;
+        }
+
+        /* 返回首頁 */
+        .back-home {
+            text-align: center;
+            padding: 70px 20px;
+        }
+
+        .back-home p {
+            color: #BDB3A7;
+            margin-bottom: 25px;
+        }
+
+        .back-home a {
+            display: inline-block;
+            padding: 12px 35px;
+            border: 1px solid #C87951;
+            color: #D99A70;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .back-home a:hover {
+            background-color: #C87951;
+            color: #1E1D1C;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid #49423B;
+            color: #82786D;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* 手機版 */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                gap: 18px;
+            }
+
+            .hero h1 {
+                font-size: 45px;
+                letter-spacing: 8px;
+            }
+
+            .container {
+                width: 90%;
+            }
+
+            .intro-layout,
+            .period-grid,
+            .culture-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 導覽列 -->
+    <header>
+        <div class="logo">千年拾遺</div>
+
+        <nav>
+            <a href="historyhome.html">首頁</a>
+            <a href="historychapter.html">歷史篇章</a>
+            <a href="historymystery.html">歷史謎團</a>
+        </nav>
+    </header>
+
+
+    <!-- 主視覺 -->
+    <div class="hero">
+        <small>THE MING & QING DYNASTIES</small>
+        <h1>明清</h1>
+        <p>西元 1368 年－1912 年</p>
+    </div>
+
+
+    <main class="container">
+
+        <!-- 王朝介紹 -->
+        <section>
+            <div class="section-title">
+                <small>01 / INTRODUCTION</small>
+                <h2>王朝的更迭</h2>
+                <p>從明朝建立到清朝結束，見證帝制時代的最後篇章</p>
+            </div>
+
+            <div class="intro-layout">
+                <div class="content-text">
+                    元朝末年，各地爆發民變，朱元璋逐漸擴大勢力，並於西元 1368 年建立明朝，定都南京，後來明成祖遷都北京，形成新的政治中心。
+
+                    <br><br>
+
+                    西元 1644 年，李自成攻入北京，明朝滅亡。同年，清軍入關並逐步建立統治。清朝經歷康熙、雍正與乾隆等皇帝的治理後，國力一度興盛，但到了近代，受到內部動亂與外國勢力衝擊，最終於西元 1912 年結束帝制。
+                </div>
+
+                <div class="intro-image">
+                    <img src="mingqing.jpg">
+                    <p>明清時期的宮殿建築</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 明朝與清朝 -->
+        <section>
+            <div class="section-title">
+                <small>02 / TWO DYNASTIES</small>
+                <h2>明朝與清朝</h2>
+                <p>兩個王朝，展現不同時期的政治與社會發展</p>
+            </div>
+
+            <div class="period-grid">
+
+                <div class="period-card">
+                    <small>MING DYNASTY</small>
+                    <h3>明朝</h3>
+                    <div class="year">西元 1368 年－1644 年</div>
+                    <p>
+                        由朱元璋建立，初期定都南京，後來明成祖遷都北京。明朝重視中央集權，並在鄭和下西洋時期展現海上交流的規模。晚期受到財政困難、政治問題與民變影響，最終滅亡。
+                    </p>
+                </div>
+
+                <div class="period-card">
+                    <small>QING DYNASTY</small>
+                    <h3>清朝</h3>
+                    <div class="year">西元 1644 年－1912 年</div>
+                    <p>
+                        清軍入關後逐步建立統治，由滿洲皇室建立。康熙、雍正與乾隆時期，國家疆域與經濟文化有所發展。十九世紀後受到戰爭、改革與內部動亂影響，最終結束帝制。
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 歷史時間軸 -->
+        <section>
+            <div class="section-title">
+                <small>03 / TIMELINE</small>
+                <h2>歷史的重要時刻</h2>
+                <p>從明朝建立到清朝結束的重要事件</p>
+            </div>
+
+            <div class="timeline">
+
+                <div class="timeline-item">
+                    <div class="year">西元 1368 年</div>
+                    <h3>明朝建立</h3>
+                    <p>朱元璋建立明朝，定都南京，逐步結束元朝在中國的統治。</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="year">西元 1405－1433 年</div>
+                    <h3>鄭和下西洋</h3>
+                    <p>鄭和率領船隊多次出航，前往東南亞、印度洋沿岸及東非部分地區，促進海上交通與外交交流。</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="year">西元 1421 年</div>
+                    <h3>明朝遷都北京</h3>
+                    <p>明成祖將都城正式遷至北京，使北京成為明清兩代的重要政治中心。</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="year">西元 1644 年</div>
+                    <h3>明朝滅亡與清軍入關</h3>
+                    <p>李自成攻入北京，明朝滅亡；同年清軍入關，清朝逐步建立在中國的統治。</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="year">西元 1661 年</div>
+                    <h3>康熙帝即位</h3>
+                    <p>康熙帝即位後逐步穩定政局，並在位期間推動多項政治與軍事措施。</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="year">西元 1840 年</div>
+                    <h3>鴉片戰爭</h3>
+                    <p>清朝與英國爆發戰爭，戰後簽訂《南京條約》，清朝的對外關係與社會局勢開始出現重大變化。</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="year">西元 1911－1912 年</div>
+                    <h3>辛亥革命與清朝結束</h3>
+                    <p>辛亥革命推翻清朝統治，清帝於 1912 年退位，中國延續兩千多年的帝制正式結束。</p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 制度與文化 -->
+        <section>
+            <div class="section-title">
+                <small>04 / CULTURE & DEVELOPMENT</small>
+                <h2>制度與文化</h2>
+                <p>宮廷文化、海上交流與近代社會的轉變</p>
+            </div>
+
+            <div class="culture-grid">
+
+                <div class="culture-card">
+                    <img src="mintrade.jpeg">
+                    <div class="card-content">
+                        <h3>海上交流</h3>
+                        <p>
+                            明成祖時期，鄭和率領船隊多次下西洋，與海外各地進行外交與貿易往來，展現明代海上航行與交流的規模。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="culture-card">
+                    <img src="minplate.jpg">
+                    <div class="card-content">
+                        <h3>宮廷與工藝</h3>
+                        <p>
+                            明清時期的建築、陶瓷、繪畫與工藝均有豐富發展。北京故宮、明清瓷器等文化遺產，也展現當時的藝術特色。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="culture-card">
+                    <img src="minevent.jpeg">
+                    <div class="card-content">
+                        <h3>近代化與改革</h3>
+                        <p>
+                            清朝晚期面對外國勢力與內部危機，開始推動洋務運動、戊戌變法等改革，反映傳統帝國面對近代世界的轉變。
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 歷史影響 -->
+        <section>
+            <div class="section-title">
+                <small>05 / LEGACY</small>
+                <h2>明清的歷史影響</h2>
+                <p>帝制時代的延續與轉變</p>
+            </div>
+
+            <div class="legacy">
+                <p>
+                    明清兩朝是中國傳統帝制發展的重要時期。明朝延續並調整中央集權制度，清朝則在多民族統治與疆域發展方面留下重要歷史影響。
+
+                    <br><br>
+
+                    同時，明清時期的建築、文學、繪畫與工藝，至今仍是重要的文化資產。到了清朝末年，面對內外局勢的變化，中國逐漸走向制度轉型，並於 1912 年結束帝制，開啟新的歷史階段。
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- 返回首頁 -->
+    <div class="back-home">
+        <p>從王朝的興衰中，回望歷史留下的痕跡。</p>
+        <a href="historyhome.html">返回歷史篇章 →</a>
+    </div>
+
+
+    <footer>
+        千年拾遺｜探索歷史，拾起被遺忘的故事
+    </footer>
+
+</body>
+</html>

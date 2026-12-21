@@ -1,0 +1,576 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>漢朝｜千年拾遺</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #1E1D1C;
+            color: #E8E0D5;
+            font-family: "Noto Serif TC", "Microsoft JhengHei", serif;
+            line-height: 1.8;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* 導覽列 */
+        header {
+            width: 100%;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #49423B;
+        }
+
+        .logo {
+            color: #D66C48;
+            font-size: 24px;
+            letter-spacing: 4px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            gap: 35px;
+        }
+
+        nav a {
+            color: #C8BFB4;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #D66C48;
+        }
+
+        /* 首頁主視覺 */
+        .hero {
+            height: 460px;
+            background:
+                linear-gradient(rgba(20, 18, 16, 0.35), rgba(20, 18, 16, 0.9)),
+                url("images/han.jpg") center/cover no-repeat;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .hero small {
+            color: #D9A17C;
+            letter-spacing: 5px;
+            font-size: 14px;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            letter-spacing: 15px;
+            margin: 15px 0;
+        }
+
+        .hero p {
+            color: #D8CFC3;
+            font-size: 16px;
+            letter-spacing: 3px;
+        }
+
+        /* 主要內容 */
+        .container {
+            width: 84%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        section {
+            padding: 85px 0;
+            border-bottom: 1px solid #49423B;
+        }
+
+        .section-title {
+            margin-bottom: 35px;
+        }
+
+        .section-title small {
+            color: #D66C48;
+            letter-spacing: 4px;
+            font-size: 13px;
+        }
+
+        .section-title h2 {
+            font-size: 30px;
+            letter-spacing: 5px;
+            margin-top: 8px;
+        }
+
+        .section-title p {
+            color: #AFA69A;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .content-text {
+            color: #C8BFB4;
+            font-size: 16px;
+            line-height: 2.2;
+        }
+
+        .highlight {
+            color: #D99A70;
+        }
+
+        /* 王朝介紹 */
+        .intro-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 45px;
+            align-items: center;
+        }
+
+        .intro-image img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border: 1px solid #655345;
+        }
+
+        .intro-image p {
+            color: #93877B;
+            font-size: 12px;
+            margin-top: 8px;
+            text-align: right;
+        }
+
+        /* 西漢東漢 */
+        .period-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .period-card {
+            background-color: #292725;
+            border: 1px solid #51473E;
+            padding: 30px;
+            transition: 0.3s;
+        }
+
+        .period-card:hover {
+            border-color: #C87951;
+            transform: translateY(-5px);
+        }
+
+        .period-card small {
+            color: #D66C48;
+            letter-spacing: 3px;
+        }
+
+        .period-card h3 {
+            font-size: 24px;
+            margin: 10px 0;
+        }
+
+        .period-card .year {
+            color: #D99A70;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .period-card p {
+            color: #BDB3A7;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        /* 歷史時間軸 */
+        .timeline {
+            margin-top: 45px;
+            border-left: 2px solid #9A5C43;
+            padding-left: 35px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 35px;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -43px;
+            top: 8px;
+            width: 14px;
+            height: 14px;
+            background-color: #D66C48;
+            border-radius: 50%;
+        }
+
+        .timeline-item .year {
+            color: #D99A70;
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+
+        .timeline-item h3 {
+            font-size: 19px;
+            margin: 5px 0;
+        }
+
+        .timeline-item p {
+            color: #BDB3A7;
+            font-size: 14px;
+        }
+
+        /* 文化特色 */
+        .culture-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 35px;
+        }
+
+        .culture-card {
+            background-color: #292725;
+            border: 1px solid #51473E;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .culture-card:hover {
+            transform: translateY(-5px);
+            border-color: #C87951;
+        }
+
+        .culture-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+
+        .culture-card .card-content {
+            padding: 22px;
+        }
+
+        .culture-card h3 {
+            color: #D99A70;
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .culture-card p {
+            color: #BDB3A7;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        /* 歷史影響 */
+        .legacy {
+            background-color: #292725;
+            padding: 40px;
+            border-left: 3px solid #D66C48;
+            margin-top: 30px;
+        }
+
+        .legacy p {
+            color: #C8BFB4;
+            line-height: 2.2;
+        }
+
+        /* 返回首頁 */
+        .back-home {
+            text-align: center;
+            padding: 70px 20px;
+        }
+
+        .back-home p {
+            color: #BDB3A7;
+            margin-bottom: 25px;
+        }
+
+        .back-home a {
+            display: inline-block;
+            padding: 12px 35px;
+            border: 1px solid #C87951;
+            color: #D99A70;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .back-home a:hover {
+            background-color: #C87951;
+            color: #1E1D1C;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid #49423B;
+            color: #82786D;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* 手機版 */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                gap: 18px;
+            }
+
+            .hero h1 {
+                font-size: 45px;
+                letter-spacing: 8px;
+            }
+
+            .container {
+                width: 90%;
+            }
+
+            .intro-layout,
+            .period-grid,
+            .culture-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 導覽列 -->
+    <header>
+        <div class="logo">千年拾遺</div>
+
+        <nav>
+            <a href="historyhome.html">首頁</a>
+            <a href="historychapter.html">歷史篇章</a>
+            <a href="historymystery.html">歷史謎團</a>
+        </nav>
+    </header>
+
+
+    <!-- 主視覺 -->
+    <div class="hero">
+        <small>THE HAN DYNASTY</small>
+        <h1>漢朝</h1>
+        <p>西元前 202 年－西元 220 年</p>
+    </div>
+
+
+    <main class="container">
+
+        <!-- 王朝介紹 -->
+        <section>
+            <div class="section-title">
+                <small>01 / INTRODUCTION</small>
+                <h2>王朝的建立</h2>
+                <p>從楚漢相爭到漢帝國的建立</p>
+            </div>
+
+            <div class="intro-layout">
+                <div class="content-text">
+                    秦朝滅亡後，各地勢力再度陷入爭奪，其中以劉邦與項羽的對抗最為關鍵。經過數年的楚漢相爭，劉邦最終取得勝利，於西元前 202 年建立漢朝，定都長安，史稱西漢。
+
+                    <br><br>
+
+                    漢朝初期延續秦朝的中央集權制度，同時採取較為寬緩的政策，讓歷經戰亂的社會逐漸恢復。隨著歷代皇帝的治理，漢朝逐漸成為中國歷史上具有重要影響力的統一王朝。
+                </div>
+
+                <div class="intro-image">
+                    <img src="han.jpg">
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 西漢與東漢 -->
+        <section>
+            <div class="section-title">
+                <small>02 / TWO PERIODS</small>
+                <h2>西漢與東漢</h2>
+                <p>漢朝歷經中斷與重建，形成兩個重要時期</p>
+            </div>
+
+            <div class="period-grid">
+
+                <div class="period-card">
+                    <small>WESTERN HAN</small>
+                    <h3>西漢</h3>
+                    <div class="year">西元前 202 年－西元 8 年</div>
+                    <p>
+                        由漢高祖劉邦建立，定都長安。初期經歷文景之治，社會經濟逐漸恢復；到了漢武帝時期，國力更加強盛，並積極向外發展，使漢朝的影響力擴大。
+                    </p>
+                </div>
+
+                <div class="period-card">
+                    <small>EASTERN HAN</small>
+                    <h3>東漢</h3>
+                    <div class="year">西元 25 年－220 年</div>
+                    <p>
+                        王莽建立新朝後，西漢結束。後來劉秀重新建立漢朝，定都洛陽，史稱東漢。東漢前期逐漸恢復國力，但後期受到外戚、宦官與地方勢力影響，最終走向衰亡。
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 歷史時間軸 -->
+        <section>
+            <div class="section-title">
+                <small>03 / TIMELINE</small>
+                <h2>歷史的重要時刻</h2>
+                <p>從漢朝建立到東漢結束的重要事件</p>
+            </div>
+
+            <div class="timeline">
+
+                <div class="timeline-item">
+                    <div class="year">西元前 202 年</div>
+                    <h3>漢高祖建立漢朝</h3>
+                    <p>劉邦擊敗項羽，建立漢朝，定都長安，開啟西漢時期。</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="year">西元前 180－前 141 年</div>
+                    <h3>文景之治</h3>
+                    <p>漢文帝與漢景帝推行較為寬緩的政策，減輕賦稅與徭役，使社會經濟逐漸恢復。</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="year">西元前 141－前 87 年</div>
+                    <h3>漢武帝時期</h3>
+                    <p>漢武帝加強中央集權，推動多項政治與軍事措施，並派遣張騫出使西域，促進對外交流。</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="year">西元 9 年</div>
+                    <h3>王莽建立新朝</h3>
+                    <p>王莽取代西漢建立新朝，漢朝政權暫時中斷。</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="year">西元 25 年</div>
+                    <h3>光武帝重建漢朝</h3>
+                    <p>劉秀平定各地勢力，重新建立漢朝，定都洛陽，開啟東漢時期。</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="year">西元 184 年</div>
+                    <h3>黃巾之亂</h3>
+                    <p>各地爆發大規模民變，朝廷逐漸失去對地方的控制，東漢政局更加動盪。</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="year">西元 220 年</div>
+                    <h3>東漢滅亡</h3>
+                    <p>曹丕接受漢獻帝禪讓，建立魏國，東漢結束，隨後進入三國時代。</p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 制度與文化 -->
+        <section>
+            <div class="section-title">
+                <small>04 / CULTURE & DEVELOPMENT</small>
+                <h2>制度與文化</h2>
+                <p>政治制度、對外交流與文化發展</p>
+            </div>
+
+            <div class="culture-grid">
+
+                <div class="culture-card">
+                    <img src="hanculture.jpg">
+                    <div class="card-content">
+                        <h3>儒學與政治</h3>
+                        <p>
+                            漢武帝時期採納董仲舒等人的建議，提升儒學在政治與教育中的地位，使儒家思想逐漸成為重要的官方思想。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="culture-card">
+                    <img src="SilkRoad.jpeg">
+                    <div class="card-content">
+                        <h3>絲綢之路</h3>
+                        <p>
+                            張騫出使西域後，漢朝與西域各地的交流逐漸增加，促進商品、文化與技術的往來，也擴大了漢朝的對外影響。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="culture-card">
+                    <img src="hanpaper.jpeg">
+                    <div class="card-content">
+                        <h3>造紙與文化</h3>
+                        <p>
+                            東漢時期，蔡倫改進造紙技術，使紙張的製作與使用更加普及，對後世文字記錄與知識傳播產生重要影響。
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 歷史影響 -->
+        <section>
+            <div class="section-title">
+                <small>05 / LEGACY</small>
+                <h2>漢朝的歷史影響</h2>
+                <p>一個王朝如何影響後世的文化與發展？</p>
+            </div>
+
+            <div class="legacy">
+                <p>
+                    漢朝在政治制度、思想文化與對外交流等方面，都對後世產生深遠影響。儒學逐漸成為傳統政治與教育的重要思想，絲綢之路也讓不同地區之間的交流更加頻繁。
+
+                    <br><br>
+
+                    此外，漢代在文字記錄、造紙技術與歷史編纂方面的發展，也為後世留下重要的文化資產。「漢」這個名稱更延續至今，成為漢族、漢字與漢文化等概念的重要來源。
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- 返回首頁 -->
+    <div class="back-home">
+        <p>探索更多朝代，繼續尋找歷史留下的痕跡。</p>
+        <a href="historyhome.html">返回歷史篇章 →</a>
+    </div>
+
+
+    <footer>
+        千年拾遺｜探索歷史，拾起被遺忘的故事
+    </footer>
+
+</body>
+</html>

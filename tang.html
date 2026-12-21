@@ -1,0 +1,570 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>唐朝｜千年拾遺</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #1E1D1C;
+            color: #E8E0D5;
+            font-family: "Noto Serif TC", "Microsoft JhengHei", serif;
+            line-height: 1.8;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* 導覽列 */
+        header {
+            width: 100%;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #49423B;
+        }
+
+        .logo {
+            color: #D66C48;
+            font-size: 24px;
+            letter-spacing: 4px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            gap: 35px;
+        }
+
+        nav a {
+            color: #C8BFB4;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #D66C48;
+        }
+
+        /* 主視覺 */
+        .hero {
+            height: 460px;
+            background:
+                linear-gradient(rgba(20, 18, 16, 0.35), rgba(20, 18, 16, 0.9)),
+                url("images/tang.jpg") center/cover no-repeat;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .hero small {
+            color: #D9A17C;
+            letter-spacing: 5px;
+            font-size: 14px;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            letter-spacing: 15px;
+            margin: 15px 0;
+        }
+
+        .hero p {
+            color: #D8CFC3;
+            font-size: 16px;
+            letter-spacing: 3px;
+        }
+
+        /* 主要內容 */
+        .container {
+            width: 84%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        section {
+            padding: 85px 0;
+            border-bottom: 1px solid #49423B;
+        }
+
+        .section-title {
+            margin-bottom: 35px;
+        }
+
+        .section-title small {
+            color: #D66C48;
+            letter-spacing: 4px;
+            font-size: 13px;
+        }
+
+        .section-title h2 {
+            font-size: 30px;
+            letter-spacing: 5px;
+            margin-top: 8px;
+        }
+
+        .section-title p {
+            color: #AFA69A;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .content-text {
+            color: #C8BFB4;
+            font-size: 16px;
+            line-height: 2.2;
+        }
+
+        /* 王朝介紹 */
+        .intro-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 45px;
+            align-items: center;
+        }
+
+        .intro-image img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border: 1px solid #655345;
+        }
+
+        .intro-image p {
+            color: #93877B;
+            font-size: 12px;
+            margin-top: 8px;
+            text-align: right;
+        }
+
+        /* 唐朝發展階段 */
+        .period-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 35px;
+        }
+
+        .period-card {
+            background-color: #292725;
+            border: 1px solid #51473E;
+            padding: 28px;
+            transition: 0.3s;
+        }
+
+        .period-card:hover {
+            border-color: #C87951;
+            transform: translateY(-5px);
+        }
+
+        .period-card small {
+            color: #D66C48;
+            letter-spacing: 2px;
+        }
+
+        .period-card h3 {
+            font-size: 22px;
+            margin: 10px 0;
+        }
+
+        .period-card .year {
+            color: #D99A70;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .period-card p {
+            color: #BDB3A7;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        /* 時間軸 */
+        .timeline {
+            margin-top: 45px;
+            border-left: 2px solid #9A5C43;
+            padding-left: 35px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 35px;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -43px;
+            top: 8px;
+            width: 14px;
+            height: 14px;
+            background-color: #D66C48;
+            border-radius: 50%;
+        }
+
+        .timeline-item .year {
+            color: #D99A70;
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+
+        .timeline-item h3 {
+            font-size: 19px;
+            margin: 5px 0;
+        }
+
+        .timeline-item p {
+            color: #BDB3A7;
+            font-size: 14px;
+        }
+
+        /* 文化特色 */
+        .culture-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 35px;
+        }
+
+        .culture-card {
+            background-color: #292725;
+            border: 1px solid #51473E;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .culture-card:hover {
+            transform: translateY(-5px);
+            border-color: #C87951;
+        }
+
+        .culture-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+
+        .culture-card .card-content {
+            padding: 22px;
+        }
+
+        .culture-card h3 {
+            color: #D99A70;
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .culture-card p {
+            color: #BDB3A7;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        /* 歷史影響 */
+        .legacy {
+            background-color: #292725;
+            padding: 40px;
+            border-left: 3px solid #D66C48;
+            margin-top: 30px;
+        }
+
+        .legacy p {
+            color: #C8BFB4;
+            line-height: 2.2;
+        }
+
+        /* 返回首頁 */
+        .back-home {
+            text-align: center;
+            padding: 70px 20px;
+        }
+
+        .back-home p {
+            color: #BDB3A7;
+            margin-bottom: 25px;
+        }
+
+        .back-home a {
+            display: inline-block;
+            padding: 12px 35px;
+            border: 1px solid #C87951;
+            color: #D99A70;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .back-home a:hover {
+            background-color: #C87951;
+            color: #1E1D1C;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid #49423B;
+            color: #82786D;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* 手機版 */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                gap: 18px;
+            }
+
+            .hero h1 {
+                font-size: 45px;
+                letter-spacing: 8px;
+            }
+
+            .container {
+                width: 90%;
+            }
+
+            .intro-layout,
+            .period-grid,
+            .culture-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 導覽列 -->
+    <header>
+        <div class="logo">千年拾遺</div>
+
+        <nav>
+            <a href="historyhome.html">首頁</a>
+            <a href="historychapter.html">歷史篇章</a>
+            <a href="historymystery.html">歷史謎團</a>
+        </nav>
+    </header>
+
+
+    <!-- 主視覺 -->
+    <div class="hero">
+        <small>THE TANG DYNASTY</small>
+        <h1>唐朝</h1>
+        <p>西元 618 年－907 年</p>
+    </div>
+
+
+    <main class="container">
+
+        <!-- 王朝介紹 -->
+        <section>
+            <div class="section-title">
+                <small>01 / INTRODUCTION</small>
+                <h2>王朝的建立</h2>
+                <p>從隋末動亂到盛唐帝國的崛起</p>
+            </div>
+
+            <div class="intro-layout">
+                <div class="content-text">
+                    隋朝末年，由於戰爭與各地民變，政局逐漸動盪。隋朝官員李淵趁勢起兵，於西元 618 年建立唐朝，定都長安，開啟中國歷史上重要的統一王朝。
+
+                    <br><br>
+
+                    唐朝建立後，逐漸整頓政治與經濟制度，並透過軍事、外交及文化交流擴大影響力。從初唐的政治穩定，到盛唐時期的繁榮發展，唐朝成為當時東亞重要的政治與文化中心。
+                </div>
+
+                <div class="intro-image">
+                    <img src="tang.jpg">
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 唐朝發展階段 -->
+        <section>
+            <div class="section-title">
+                <small>02 / DEVELOPMENT</small>
+                <h2>盛世與轉變</h2>
+                <p>唐朝歷經繁榮、轉變與衰亡</p>
+            </div>
+
+            <div class="period-grid">
+
+                <div class="period-card">
+                    <small>EARLY TANG</small>
+                    <h3>初唐｜貞觀之治</h3>
+                    <div class="year">西元 618－712 年</div>
+                    <p>
+                        唐太宗李世民重視政治治理，任用人才並推行多項政策，使國家逐漸穩定。這段時期以「貞觀之治」聞名，也為唐朝後續發展奠定基礎。
+                    </p>
+                </div>
+
+                <div class="period-card">
+                    <small>HIGH TANG</small>
+                    <h3>盛唐｜開元盛世</h3>
+                    <div class="year">約西元 712－755 年</div>
+                    <p>
+                        唐玄宗前期整頓政務，經濟與文化發展興盛。長安成為國際化的大都市，吸引各地商人、使節與文化人士前來交流。
+                    </p>
+                </div>
+
+                <div class="period-card">
+                    <small>LATE TANG</small>
+                    <h3>中晚唐｜由盛轉衰</h3>
+                    <div class="year">西元 755－907 年</div>
+                    <p>
+                        安史之亂後，唐朝中央權力受到削弱，地方藩鎮勢力逐漸擴大。後期又面臨政治紛亂與民變，最終於西元 907 年滅亡。
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 歷史時間軸 -->
+        <section>
+            <div class="section-title">
+                <small>03 / TIMELINE</small>
+                <h2>歷史的重要時刻</h2>
+                <p>從唐朝建立到王朝結束的重要事件</p>
+            </div>
+
+            <div class="timeline">
+
+                <div class="timeline-item">
+                    <div class="year">西元 618 年</div>
+                    <h3>唐朝建立</h3>
+                    <p>李淵建立唐朝，定都長安，結束隋末群雄割據的局面。</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="year">西元 626 年</div>
+                    <h3>玄武門之變</h3>
+                    <p>李世民發動玄武門之變，之後即位為唐太宗，開啟貞觀年間的治理。</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="year">西元 690 年</div>
+                    <h3>武則天稱帝</h3>
+                    <p>武則天建立武周政權，成為中國歷史上唯一正式稱帝的女性皇帝。</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="year">西元 712 年</div>
+                    <h3>唐玄宗即位</h3>
+                    <p>唐玄宗即位後，前期推動政治與經濟發展，唐朝逐漸進入開元盛世。</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="year">西元 755 年</div>
+                    <h3>安史之亂</h3>
+                    <p>安祿山與史思明起兵叛亂，戰事持續多年，對唐朝的政治與經濟造成重大影響。</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="year">西元 875 年</div>
+                    <h3>黃巢之亂</h3>
+                    <p>黃巢領導民變，攻入長安，唐朝中央政權進一步衰弱。</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="year">西元 907 年</div>
+                    <h3>唐朝滅亡</h3>
+                    <p>朱溫廢唐哀帝，建立後梁，唐朝結束，隨後進入五代十國時期。</p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 制度與文化 -->
+        <section>
+            <div class="section-title">
+                <small>04 / CULTURE & DEVELOPMENT</small>
+                <h2>制度與文化</h2>
+                <p>政治制度、文學藝術與國際交流</p>
+            </div>
+
+            <div class="culture-grid">
+
+                <div class="culture-card">
+                    <img src="tangtest.jpeg">
+                    <div class="card-content">
+                        <h3>科舉與人才選拔</h3>
+                        <p>
+                            唐朝持續發展科舉制度，透過考試選拔官員，逐漸增加不同出身者進入官僚體系的機會，也為後世科舉制度的發展奠定基礎。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="culture-card">
+                    <img src="tangpoem.jpeg">
+                    <div class="card-content">
+                        <h3>唐詩與文學</h3>
+                        <p>
+                            唐朝是中國古典詩歌發展的重要時期，李白、杜甫、白居易等詩人留下大量作品，題材涵蓋自然、人生、社會與戰亂。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 歷史影響 -->
+        <section>
+            <div class="section-title">
+                <small>05 / LEGACY</small>
+                <h2>唐朝的歷史影響</h2>
+                <p>盛唐文化如何延續至後世？</p>
+            </div>
+
+            <div class="legacy">
+                <p>
+                    唐朝在政治制度、文學藝術與國際交流方面，都留下深遠的影響。唐詩成為中國古典文學的重要代表，科舉制度也在後世持續發展，成為傳統官僚選拔的重要方式。
+
+                    <br><br>
+
+                    此外，唐朝與周邊國家的交流相當頻繁，文化、宗教與藝術也隨著人員往來傳播至不同地區。唐朝的繁榮景象，不僅成為中國歷史的重要篇章，也讓「唐」成為海外華人社群與文化的重要稱呼之一。
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- 返回首頁 -->
+    <div class="back-home">
+        <p>探索更多朝代，繼續尋找歷史留下的痕跡。</p>
+        <a href="historyhome.html">返回歷史篇章 →</a>
+    </div>
+
+
+    <footer>
+        千年拾遺｜探索歷史，拾起被遺忘的故事
+    </footer>
+
+</body>
+</html>

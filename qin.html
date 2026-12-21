@@ -1,0 +1,550 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>秦朝｜千年拾遺</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #171713;
+            color: #e7dfcc;
+            font-family: "Noto Serif TC", "Microsoft JhengHei", serif;
+            line-height: 1.8;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* 導覽列 */
+        header {
+            height: 75px;
+            padding: 0 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #514733;
+            background-color: #1c1b16;
+        }
+
+        .logo {
+            font-size: 23px;
+            letter-spacing: 5px;
+            color: #d3b77a;
+        }
+
+        nav {
+            display: flex;
+            gap: 35px;
+            font-size: 14px;
+            color: #c8c0ad;
+        }
+
+        nav a:hover {
+            color: #d8b66f;
+        }
+
+        /* 主視覺 */
+        .hero {
+            min-height: 540px;
+            padding: 100px 12%;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(18, 18, 14, 0.97),
+                    rgba(18, 18, 14, 0.72),
+                    rgba(18, 18, 14, 0.35)
+                ),
+                url("images/qin.jpg");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero-small {
+            color: #c9a967;
+            letter-spacing: 5px;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 68px;
+            letter-spacing: 12px;
+            font-weight: normal;
+            margin-bottom: 10px;
+        }
+
+        .hero-year {
+            color: #c9a967;
+            font-size: 18px;
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+        }
+
+        .hero p {
+            color: #d0c8b7;
+            font-size: 16px;
+            max-width: 580px;
+        }
+
+        /* 主要內容 */
+        .container {
+            width: 80%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        section {
+            padding: 85px 0;
+            border-bottom: 1px solid #494332;
+        }
+
+        .section-title {
+            margin-bottom: 35px;
+        }
+
+        .section-title span {
+            color: #b89a5c;
+            letter-spacing: 4px;
+            font-size: 12px;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            font-weight: normal;
+            letter-spacing: 5px;
+            margin-top: 8px;
+        }
+
+        .section-title p {
+            color: #aaa18f;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        /* 朝代背景 */
+        .intro-content {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 45px;
+            align-items: center;
+        }
+
+        .intro-text p {
+            color: #c9c1b0;
+            margin-bottom: 18px;
+            text-align: justify;
+        }
+
+        .intro-image {
+            min-height: 300px;
+            background:
+                linear-gradient(rgba(0,0,0,0.15), rgba(0,0,0,0.35)),
+                url("qin.jpg");
+
+            background-size: cover;
+            background-position: center;
+            border: 1px solid #6b5734;
+        }
+
+        /* 歷史時間軸 */
+        .timeline {
+            border-left: 1px solid #927747;
+            margin-left: 12px;
+            padding-left: 35px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 38px;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -41px;
+            top: 9px;
+            width: 11px;
+            height: 11px;
+            background: #c6a15c;
+            border-radius: 50%;
+        }
+
+        .timeline-year {
+            color: #c9a967;
+            font-size: 17px;
+            letter-spacing: 2px;
+        }
+
+        .timeline-item h3 {
+            font-size: 21px;
+            font-weight: normal;
+            margin: 5px 0;
+        }
+
+        .timeline-item p {
+            color: #aaa18f;
+            font-size: 14px;
+        }
+
+        /* 制度特色卡片 */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: #24231c;
+            border: 1px solid #514733;
+            padding: 28px 23px;
+            min-height: 210px;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            border-color: #c4a15f;
+            transform: translateY(-5px);
+        }
+
+        .feature-number {
+            color: #b89a5c;
+            font-size: 13px;
+            letter-spacing: 3px;
+        }
+
+        .feature-card h3 {
+            font-size: 21px;
+            font-weight: normal;
+            margin: 15px 0;
+            color: #e0c58d;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: #aaa18f;
+        }
+
+        /* 歷史影響 */
+        .ending {
+            text-align: center;
+            padding: 70px 12%;
+            background-color: #222119;
+            border: 1px solid #514733;
+        }
+
+        .ending h2 {
+            font-size: 29px;
+            font-weight: normal;
+            letter-spacing: 5px;
+            margin-bottom: 22px;
+        }
+
+        .ending p {
+            color: #bcb3a1;
+            max-width: 720px;
+            margin: auto;
+        }
+
+        /* 頁尾 */
+        footer {
+            text-align: center;
+            padding: 35px;
+            color: #817966;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 10px 28px;
+            border: 1px solid #a58a56;
+            color: #d7bd85;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .back-button:hover {
+            background: #a58a56;
+            color: #171713;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 0 5%;
+            }
+
+            nav {
+                gap: 12px;
+                font-size: 12px;
+            }
+
+            .hero {
+                padding: 75px 8%;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .container {
+                width: 88%;
+            }
+
+            .intro-content {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 導覽列 -->
+    <header>
+        <a href="historyhome.html" class="logo">千年拾遺</a>
+
+        <nav>
+            <a href="historyhome.html">首頁</a>
+            <a href="historychapter.html">歷史篇章</a>
+            <a href="historymystery.html">歷史謎團</a>
+        </nav>
+    </header>
+
+
+    <!-- 秦朝主視覺 -->
+    <div class="hero">
+        <div class="hero-content">
+            <div class="hero-small">THE QIN DYNASTY</div>
+
+            <h1>秦朝</h1>
+
+            <div class="hero-year">西元前 221 年－西元前 206 年</div>
+
+            <p>
+                從戰國紛亂走向天下一統，秦國以強大的軍事力量
+                結束長年的諸侯割據，建立中國歷史上第一個
+                大一統的中央集權帝國。
+            </p>
+        </div>
+    </div>
+
+
+    <main class="container">
+
+        <!-- 帝國的誕生 -->
+        <section>
+            <div class="section-title">
+                <span>01 / THE BEGINNING</span>
+                <h2>帝國的誕生</h2>
+                <p>從西方諸侯國，到統一天下的帝國</p>
+            </div>
+
+            <div class="intro-content">
+                <div class="intro-text">
+                    <p>
+                        秦國原本是戰國七雄之一，位於今日中國西部。
+                        經過商鞅變法後，秦國逐漸強化中央管理、
+                        軍事力量與經濟實力，成為戰國時期的重要強國。
+                    </p>
+
+                    <p>
+                        西元前 230 年至前 221 年，秦王嬴政陸續
+                        消滅韓、趙、魏、楚、燕、齊六國，結束
+                        長達數百年的戰國局面。
+                    </p>
+
+                    <p>
+                        西元前 221 年，嬴政建立秦朝，自稱
+                        「始皇帝」，開啟中國歷史上第一個
+                        大一統的中央集權王朝。
+                    </p>
+                </div>
+
+                <div class="intro-image"></div>
+            </div>
+        </section>
+
+
+        <!-- 歷史時間軸 -->
+        <section>
+            <div class="section-title">
+                <span>02 / HISTORICAL TIMELINE</span>
+                <h2>歷史的重要時刻</h2>
+                <p>影響秦朝發展的幾個關鍵事件</p>
+            </div>
+
+            <div class="timeline">
+
+                <div class="timeline-item">
+                    <div class="timeline-year">西元前 230 年</div>
+                    <h3>秦國開始統一戰爭</h3>
+                    <p>
+                        秦國攻滅韓國，正式展開消滅六國、
+                        統一天下的戰爭。
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">西元前 221 年</div>
+                    <h3>秦始皇統一六國</h3>
+                    <p>
+                        秦國消滅齊國，完成統一，
+                        建立秦朝，並推行中央集權制度。
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">西元前 210 年</div>
+                    <h3>秦始皇逝世</h3>
+                    <p>
+                        秦始皇在巡遊途中逝世，
+                        秦朝政局逐漸走向動盪。
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">西元前 209 年</div>
+                    <h3>陳勝、吳廣起義</h3>
+                    <p>
+                        因徭役與統治壓力等因素，
+                        陳勝、吳廣發動起義，反秦勢力逐漸擴大。
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">西元前 206 年</div>
+                    <h3>秦朝滅亡</h3>
+                    <p>
+                        秦朝統治瓦解，結束短暫的帝國時期，
+                        隨後進入楚漢相爭的局面。
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 制度與文化 -->
+        <section>
+            <div class="section-title">
+                <span>03 / SYSTEM & CULTURE</span>
+                <h2>帝國的制度與特色</h2>
+                <p>秦朝如何建立一個統一的國家？</p>
+            </div>
+
+            <div class="feature-grid">
+
+                <div class="feature-card">
+                    <div class="feature-number">01 / POLITICS</div>
+                    <h3>中央集權</h3>
+                    <p>
+                        廢除分封制度，推行郡縣制，
+                        由中央任命地方官員，
+                        加強對各地的管理。
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-number">02 / CULTURE</div>
+                    <h3>書同文</h3>
+                    <p>
+                        推行文字標準化，以小篆作為
+                        官方標準文字之一，促進各地
+                        文字使用的統一。
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-number">03 / ECONOMY</div>
+                    <h3>統一度量衡</h3>
+                    <p>
+                        統一長度、容量與重量的標準，
+                        減少各地交易與行政管理上的差異。
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-number">04 / TRANSPORT</div>
+                    <h3>車同軌</h3>
+                    <p>
+                        推動車輛軌距標準化，
+                        並修築道路，改善不同地區
+                        之間的交通聯繫。
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-number">05 / MILITARY</div>
+                    <h3>長城修築</h3>
+                    <p>
+                        連接並修築北方既有的防禦城牆，
+                        加強北方邊境的防禦。
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-number">06 / ENGINEERING</div>
+                    <h3>大型工程</h3>
+                    <p>
+                        修築道路、靈渠等工程，
+                        展現秦朝組織人力與
+                        推動大型建設的能力。
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 歷史影響 -->
+        <section>
+            <div class="ending">
+                <div class="section-title">
+                    <span>04 / HISTORICAL LEGACY</span>
+                    <h2>短暫王朝，深遠影響</h2>
+                </div>
+
+                <p>
+                    秦朝雖然只存在短短十五年左右，
+                    卻建立了影響後世的重要政治制度。
+                    從中央集權、郡縣制度，到文字與度量衡的統一，
+                    都為後來中國歷代王朝的發展奠定了基礎。
+                </p>
+
+                <a href="historyhome.html" class="back-button">
+                    返回首頁 →
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+
+    <footer>
+        千年拾遺 ｜ 探索歷史，拾起千年記憶
+    </footer>
+
+</body>
+</html>

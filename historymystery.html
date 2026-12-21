@@ -1,0 +1,634 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>千年拾遺｜時間切片</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #1E1D1C;
+    color: #E9E0D5;
+    font-family: "Microsoft JhengHei", serif;
+    line-height: 1.8;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* 導覽列 */
+header {
+    height: 75px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #48413A;
+    background: #1E1D1C;
+}
+
+.logo {
+    font-size: 23px;
+    letter-spacing: 4px;
+    color: #D99A70;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+    font-size: 14px;
+}
+
+nav a {
+    color: #C8BDB0;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #D99A70;
+}
+
+/* 開場 */
+.hero {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    padding: 80px 12%;
+    background:
+        linear-gradient(90deg, rgba(20,18,16,0.95), rgba(20,18,16,0.35)),
+        url("images/mystery-terracotta.jpg") center/cover;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.eyebrow {
+    color: #D99A70;
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    letter-spacing: 5px;
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #D99A70;
+}
+
+.hero p {
+    color: #D0C5B9;
+    max-width: 560px;
+}
+
+.hero-button {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 12px 30px;
+    border: 1px solid #D99A70;
+    color: #D99A70;
+    transition: 0.3s;
+}
+
+.hero-button:hover {
+    background: #D99A70;
+    color: #1E1D1C;
+}
+
+/* 時間切片介紹 */
+.intro {
+    padding: 85px 12%;
+    text-align: center;
+    background: #282522;
+}
+
+.section-label {
+    color: #D99A70;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+}
+
+.section-title {
+    font-size: 31px;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.intro p {
+    color: #BDB2A6;
+    max-width: 720px;
+    margin: auto;
+}
+
+/* 時間探索區 */
+.explore {
+    max-width: 1150px;
+    margin: auto;
+    padding: 85px 30px;
+}
+
+.explore-heading {
+    margin-bottom: 35px;
+}
+
+.explore-heading h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.explore-heading p {
+    color: #AFA398;
+    font-size: 14px;
+}
+
+/* 時間軸 */
+.timeline {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    margin: 45px 0 35px;
+    gap: 15px;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    top: 13px;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: #665345;
+}
+
+.time-button {
+    position: relative;
+    z-index: 1;
+    background: none;
+    border: none;
+    color: #AFA398;
+    cursor: pointer;
+    text-align: center;
+    font-family: inherit;
+    flex: 1;
+}
+
+.time-dot {
+    display: block;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #5B5046;
+    border: 2px solid #1E1D1C;
+    margin: 6px auto 15px;
+    outline: 1px solid #5B5046;
+    transition: 0.3s;
+}
+
+.time-button.active {
+    color: #D99A70;
+}
+
+.time-button.active .time-dot {
+    background: #D99A70;
+    outline-color: #D99A70;
+    transform: scale(1.2);
+}
+
+.time-button strong {
+    display: block;
+    font-size: 16px;
+}
+
+.time-button small {
+    font-size: 12px;
+}
+
+/* 時間畫面 */
+.time-display {
+    position: relative;
+    background: #292622;
+    border: 1px solid #51473D;
+    overflow: hidden;
+}
+
+.time-image {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.3s;
+}
+
+.image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        0deg,
+        rgba(20,18,16,0.95),
+        rgba(20,18,16,0.05) 75%
+    );
+    pointer-events: none;
+}
+
+.time-content {
+    position: absolute;
+    left: 55px;
+    right: 55px;
+    bottom: 40px;
+}
+
+.time-content .period {
+    color: #D99A70;
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+}
+
+.time-content h3 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.time-content p {
+    color: #D5C9BD;
+    max-width: 700px;
+    font-size: 15px;
+}
+
+.time-number {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: #F0D3B8;
+    border: 1px solid rgba(240,211,184,0.6);
+    padding: 5px 13px;
+}
+
+/* 下方補充資訊 */
+.detail-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    margin-top: 45px;
+}
+
+.detail-box {
+    border-left: 2px solid #D99A70;
+    padding: 5px 20px;
+}
+
+.detail-box h4 {
+    color: #D99A70;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.detail-box p {
+    color: #BDB2A6;
+    font-size: 14px;
+}
+
+/* 時間之外 */
+.conclusion {
+    background: #282522;
+    padding: 85px 12%;
+    text-align: center;
+}
+
+.conclusion h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.conclusion p {
+    max-width: 720px;
+    margin: auto;
+    color: #BDB2A6;
+}
+
+.conclusion strong {
+    color: #D99A70;
+}
+
+/* 頁尾 */
+footer {
+    padding: 35px;
+    text-align: center;
+    color: #8F857B;
+    border-top: 1px solid #48413A;
+    font-size: 12px;
+}
+
+@media(max-width: 768px) {
+    header {
+        padding: 0 5%;
+    }
+
+    nav {
+        gap: 12px;
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 65px 8%;
+        min-height: 500px;
+    }
+
+    .intro {
+        padding: 65px 8%;
+    }
+
+    .explore {
+        padding: 65px 7%;
+    }
+
+    .timeline {
+        gap: 5px;
+    }
+
+    .time-button strong {
+        font-size: 13px;
+    }
+
+    .time-button small {
+        font-size: 10px;
+    }
+
+    .time-image {
+        height: 420px;
+    }
+
+    .time-content {
+        left: 22px;
+        right: 22px;
+        bottom: 25px;
+    }
+
+    .time-content h3 {
+        font-size: 26px;
+    }
+
+    .time-content p {
+        font-size: 13px;
+    }
+
+    .time-number {
+        top: 15px;
+        right: 15px;
+    }
+
+    .detail-section {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .conclusion {
+        padding: 65px 8%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">千年拾遺</div>
+    <nav>
+        <a href="historyhome.html">首頁</a>
+        <a href="historychapter.html">歷史篇章</a>
+        <a href="historymystery.html">歷史謎團</a>
+    </nav>
+</header>
+
+<!-- 開場 -->
+<div class="hero">
+    <div class="hero-content">
+        <div class="eyebrow">TIME SLICE · HISTORICAL MYSTERY</div>
+        <h1>穿越時空<br><span>看見歷史</span></h1>
+        <p>
+            一座陵墓，經歷了兩千多年的時間。
+            從帝國時代的地下軍隊，到被泥土掩埋的沉睡歲月，
+            再到現代考古的重新發現。
+            讓我們切換時間，看看同一段歷史如何改變。
+        </p>
+        <a href="#explore" class="hero-button">開始時空探索 →</a>
+    </div>
+</div>
+
+<!-- 介紹 -->
+<section class="intro">
+    <div class="section-label">THROUGH TIME</div>
+    <h2 class="section-title">同一個地方，不同的時間</h2>
+    <p>
+        歷史並不是靜止的畫面。隨著時間流逝，
+        曾經輝煌的帝國逐漸遠去，留下的遺跡也被掩埋。
+        選擇下方的時間節點，探索秦始皇陵與兵馬俑的不同時期。
+    </p>
+</section>
+
+<!-- 時間探索 -->
+<section class="explore" id="explore">
+
+    <div class="explore-heading">
+        <div class="section-label">TIME JOURNEY</div>
+        <h2>時間切片｜秦始皇陵的三個時代</h2>
+        <p>點擊時間軸，切換不同時期的歷史場景。</p>
+    </div>
+
+    <!-- 時間軸 -->
+    <div class="timeline">
+
+        <button class="time-button active" onclick="changeTime(0)">
+            <span class="time-dot"></span>
+            <strong>秦代</strong>
+            <small>西元前3世紀</small>
+        </button>
+
+        <button class="time-button" onclick="changeTime(1)">
+            <span class="time-dot"></span>
+            <strong>沉睡</strong>
+            <small>漫長歲月</small>
+        </button>
+
+        <button class="time-button" onclick="changeTime(2)">
+            <span class="time-dot"></span>
+            <strong>現代</strong>
+            <small>1974年至今</small>
+        </button>
+
+    </div>
+
+    <!-- 時間畫面 -->
+    <div class="time-display">
+
+        <img
+		   src="QinShiHuang1.jpg"
+            class="time-image"
+            id="timeImage"
+        >
+
+        <div class="image-overlay"></div>
+
+        <div class="time-number" id="timeNumber">01 / 03</div>
+
+        <div class="time-content">
+            <div class="period" id="timePeriod">
+                QIN DYNASTY · 西元前3世紀
+            </div>
+
+            <h3 id="timeTitle">帝國的地下軍隊</h3>
+
+            <p id="timeText">
+                秦始皇統一六國後，陵墓工程持續進行。
+                大量陶俑被製作並安置於陵墓周邊，
+                形成氣勢壯觀的地下軍陣。
+            </p>
+        </div>
+
+    </div>
+
+    <!-- 補充內容 -->
+    <div class="detail-section">
+
+        <div class="detail-box">
+            <h4 id="detailTitle1">當時的歷史背景</h4>
+            <p id="detailText1">
+                西元前221年，秦始皇完成統一六國，
+                建立中國歷史上第一個中央集權的統一帝國。
+                秦始皇陵的建造也反映了當時的帝國規模與皇權觀念。
+            </p>
+        </div>
+
+        <div class="detail-box">
+            <h4 id="detailTitle2">這個時期的特色</h4>
+            <p id="detailText2">
+                兵馬俑不只是陶製雕像，而是具有軍陣排列、
+                不同兵種與裝備的地下軍隊，呈現秦代軍事文化。
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- 結尾 -->
+<section class="conclusion">
+    <div class="section-label">BEYOND TIME</div>
+    <h2>時間帶走了許多，卻留下歷史的痕跡。</h2>
+    <p>
+        從秦代的地下軍隊，到長時間的埋藏，
+        再到現代考古重新發現，兵馬俑跨越兩千多年，
+        讓我們得以重新認識秦代的工藝、軍事與歷史。
+        <br><br>
+        <strong>當我們看見遺跡，也是在看見時間留下的證據。</strong>
+    </p>
+</section>
+
+<footer>
+    <p>千年拾遺｜從歷史的線索，尋找被時間遺忘的故事</p>
+</footer>
+
+<script>
+
+/* 三個時期的資料 */
+var timeData = [
+
+    {
+        image: "QinShiHuang1.jpg",
+        number: "01 / 03",
+        period: "QIN DYNASTY · 西元前3世紀",
+        title: "帝國的地下軍隊",
+        text: "秦始皇統一六國後，陵墓工程持續進行。大量陶俑被製作並安置於陵墓周邊，形成氣勢壯觀的地下軍陣。",
+
+        detailTitle1: "當時的歷史背景",
+        detailText1: "西元前221年，秦始皇完成統一六國，建立中國歷史上第一個中央集權的統一帝國。秦始皇陵的建造也反映了當時的帝國規模與皇權觀念。",
+
+        detailTitle2: "這個時期的特色",
+        detailText2: "兵馬俑不只是陶製雕像，而是具有軍陣排列、不同兵種與裝備的地下軍隊，呈現秦代軍事文化。"
+    },
+
+    {
+        image: "QinShiHuang2.jpg",
+        number: "02 / 03",
+        period: "BURIED HISTORY · 漫長歲月",
+        title: "被時間掩埋的軍隊",
+        text: "隨著秦朝滅亡，陵墓周邊逐漸被歷史遺忘。兵馬俑長時間埋藏於地下，原本的彩繪與部分結構也受到環境影響。",
+
+        detailTitle1: "歷史的沉寂",
+        detailText1: "秦朝滅亡後，歷史政權更迭，秦始皇陵與兵馬俑逐漸遠離人們的日常生活，許多陶俑長期埋藏在地下。",
+
+        detailTitle2: "地下留下的痕跡",
+        detailText2: "陶俑經過長時間埋藏，部分受到土壤與環境影響。原本具有色彩的表面，也因出土後接觸空氣而面臨保存上的挑戰。"
+    },
+
+    {
+        image: "QinShiHuang3.jpg",
+        number: "03 / 03",
+        period: "MODERN ERA · 1974年至今",
+        title: "重現世人的考古發現",
+        text: "1974年，當地村民在打井時發現陶俑碎片，考古工作隨後展開，讓沉睡兩千多年的兵馬俑重新出現在世人眼前。",
+
+        detailTitle1: "重要的考古發現",
+        detailText1: "1974年，陝西臨潼的村民在打井時發現兵馬俑遺跡，隨後展開考古發掘，逐漸揭露這座地下軍隊的規模。",
+
+        detailTitle2: "現代的保存與研究",
+        detailText2: "今日的兵馬俑成為重要的考古遺址。研究人員持續進行發掘、修復與保存，也讓世界得以認識秦代歷史。"
+    }
+
+];
+
+
+/* 切換時間 */
+function changeTime(index) {
+
+    var data = timeData[index];
+
+    document.getElementById("timeImage").src = data.image;
+    document.getElementById("timeNumber").innerText = data.number;
+    document.getElementById("timePeriod").innerText = data.period;
+    document.getElementById("timeTitle").innerText = data.title;
+    document.getElementById("timeText").innerText = data.text;
+
+    document.getElementById("detailTitle1").innerText = data.detailTitle1;
+    document.getElementById("detailText1").innerText = data.detailText1;
+
+    document.getElementById("detailTitle2").innerText = data.detailTitle2;
+    document.getElementById("detailText2").innerText = data.detailText2;
+
+    /* 更新時間軸按鈕狀態 */
+    var buttons = document.querySelectorAll(".time-button");
+
+    buttons.forEach(function(button) {
+        button.classList.remove("active");
+    });
+
+    buttons[index].classList.add("active");
+
+}
+
+</script>
+
+</body>
+</html>

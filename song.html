@@ -1,0 +1,567 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宋朝｜千年拾遺</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #1E1D1C;
+            color: #E8E0D5;
+            font-family: "Noto Serif TC", "Microsoft JhengHei", serif;
+            line-height: 1.8;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* 導覽列 */
+        header {
+            width: 100%;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #49423B;
+        }
+
+        .logo {
+            color: #D66C48;
+            font-size: 24px;
+            letter-spacing: 4px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            gap: 35px;
+        }
+
+        nav a {
+            color: #C8BFB4;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #D66C48;
+        }
+
+        /* 主視覺 */
+        .hero {
+            height: 460px;
+            background:
+                linear-gradient(rgba(20, 18, 16, 0.35), rgba(20, 18, 16, 0.9)),
+                url("images/song.jpg") center/cover no-repeat;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .hero small {
+            color: #D9A17C;
+            letter-spacing: 5px;
+            font-size: 14px;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            letter-spacing: 15px;
+            margin: 15px 0;
+        }
+
+        .hero p {
+            color: #D8CFC3;
+            font-size: 16px;
+            letter-spacing: 3px;
+        }
+
+        /* 主要內容 */
+        .container {
+            width: 84%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        section {
+            padding: 85px 0;
+            border-bottom: 1px solid #49423B;
+        }
+
+        .section-title {
+            margin-bottom: 35px;
+        }
+
+        .section-title small {
+            color: #D66C48;
+            letter-spacing: 4px;
+            font-size: 13px;
+        }
+
+        .section-title h2 {
+            font-size: 30px;
+            letter-spacing: 5px;
+            margin-top: 8px;
+        }
+
+        .section-title p {
+            color: #AFA69A;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .content-text {
+            color: #C8BFB4;
+            font-size: 16px;
+            line-height: 2.2;
+        }
+
+        /* 王朝介紹 */
+        .intro-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 45px;
+            align-items: center;
+        }
+
+        .intro-image img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border: 1px solid #655345;
+        }
+
+        .intro-image p {
+            color: #93877B;
+            font-size: 12px;
+            margin-top: 8px;
+            text-align: right;
+        }
+
+        /* 北宋與南宋 */
+        .period-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .period-card {
+            background-color: #292725;
+            border: 1px solid #51473E;
+            padding: 30px;
+            transition: 0.3s;
+        }
+
+        .period-card:hover {
+            border-color: #C87951;
+            transform: translateY(-5px);
+        }
+
+        .period-card small {
+            color: #D66C48;
+            letter-spacing: 3px;
+        }
+
+        .period-card h3 {
+            font-size: 24px;
+            margin: 10px 0;
+        }
+
+        .period-card .year {
+            color: #D99A70;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .period-card p {
+            color: #BDB3A7;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        /* 歷史時間軸 */
+        .timeline {
+            margin-top: 45px;
+            border-left: 2px solid #9A5C43;
+            padding-left: 35px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 35px;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -43px;
+            top: 8px;
+            width: 14px;
+            height: 14px;
+            background-color: #D66C48;
+            border-radius: 50%;
+        }
+
+        .timeline-item .year {
+            color: #D99A70;
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+
+        .timeline-item h3 {
+            font-size: 19px;
+            margin: 5px 0;
+        }
+
+        .timeline-item p {
+            color: #BDB3A7;
+            font-size: 14px;
+        }
+
+        /* 文化特色 */
+        .culture-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 35px;
+        }
+
+        .culture-card {
+            background-color: #292725;
+            border: 1px solid #51473E;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .culture-card:hover {
+            transform: translateY(-5px);
+            border-color: #C87951;
+        }
+
+        .culture-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+
+        .culture-card .card-content {
+            padding: 22px;
+        }
+
+        .culture-card h3 {
+            color: #D99A70;
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .culture-card p {
+            color: #BDB3A7;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        /* 歷史影響 */
+        .legacy {
+            background-color: #292725;
+            padding: 40px;
+            border-left: 3px solid #D66C48;
+            margin-top: 30px;
+        }
+
+        .legacy p {
+            color: #C8BFB4;
+            line-height: 2.2;
+        }
+
+        /* 返回首頁 */
+        .back-home {
+            text-align: center;
+            padding: 70px 20px;
+        }
+
+        .back-home p {
+            color: #BDB3A7;
+            margin-bottom: 25px;
+        }
+
+        .back-home a {
+            display: inline-block;
+            padding: 12px 35px;
+            border: 1px solid #C87951;
+            color: #D99A70;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .back-home a:hover {
+            background-color: #C87951;
+            color: #1E1D1C;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid #49423B;
+            color: #82786D;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* 手機版 */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                gap: 18px;
+            }
+
+            .hero h1 {
+                font-size: 45px;
+                letter-spacing: 8px;
+            }
+
+            .container {
+                width: 90%;
+            }
+
+            .intro-layout,
+            .period-grid,
+            .culture-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 導覽列 -->
+    <header>
+        <div class="logo">千年拾遺</div>
+
+        <nav>
+            <a href="historyhome.html">首頁</a>
+            <a href="historychapter.html">歷史篇章</a>
+            <a href="historymystery.html">歷史謎團</a>
+        </nav>
+    </header>
+
+
+    <!-- 主視覺 -->
+    <div class="hero">
+        <small>THE SONG DYNASTY</small>
+        <h1>宋朝</h1>
+        <p>西元 960 年－1279 年</p>
+    </div>
+
+
+    <main class="container">
+
+        <!-- 王朝介紹 -->
+        <section>
+            <div class="section-title">
+                <small>01 / INTRODUCTION</small>
+                <h2>王朝的建立</h2>
+                <p>從五代十國到宋朝的統一</p>
+            </div>
+
+            <div class="intro-layout">
+                <div class="content-text">
+                    唐朝滅亡後，中國進入五代十國時期，各地政權相互更迭，局勢長期動盪。西元 960 年，後周將領趙匡胤在陳橋兵變後建立宋朝，定都開封，史稱北宋。
+
+                    <br><br>
+
+                    宋朝建立後，逐步整合各地政權，並重視中央行政與文官制度。相較於軍事擴張，宋朝更加重視政治治理、商業發展與文化建設，使當時的城市經濟與科技活動呈現蓬勃發展。
+                </div>
+
+                <div class="intro-image">
+                    <img src="song.jpeg">
+                    <p>宋代歷史遺址與古建築</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 北宋與南宋 -->
+        <section>
+            <div class="section-title">
+                <small>02 / TWO PERIODS</small>
+                <h2>北宋與南宋</h2>
+                <p>一次政權南移，改變了宋朝的發展方向</p>
+            </div>
+
+            <div class="period-grid">
+
+                <div class="period-card">
+                    <small>NORTHERN SONG</small>
+                    <h3>北宋</h3>
+                    <div class="year">西元 960 年－1127 年</div>
+                    <p>
+                        趙匡胤建立宋朝，定都開封。北宋時期商業與城市生活十分繁榮，印刷、科技及文化也有重要發展。然而，面對遼、西夏等政權的軍事壓力，國家局勢逐漸受到影響。
+                    </p>
+                </div>
+
+                <div class="period-card">
+                    <small>SOUTHERN SONG</small>
+                    <h3>南宋</h3>
+                    <div class="year">西元 1127 年－1279 年</div>
+                    <p>
+                        金軍攻陷開封後，北宋結束。宋室南遷，由宋高宗建立南宋，定都臨安。南宋時期江南經濟與海上貿易持續發展，直到蒙古勢力崛起，最終於西元 1279 年滅亡。
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 歷史時間軸 -->
+        <section>
+            <div class="section-title">
+                <small>03 / TIMELINE</small>
+                <h2>歷史的重要時刻</h2>
+                <p>從宋朝建立到南宋滅亡的重要事件</p>
+            </div>
+
+            <div class="timeline">
+
+                <div class="timeline-item">
+                    <div class="year">西元 960 年</div>
+                    <h3>陳橋兵變與宋朝建立</h3>
+                    <p>趙匡胤在陳橋兵變後建立宋朝，定都開封，開啟北宋時期。</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="year">西元 1005 年</div>
+                    <h3>澶淵之盟</h3>
+                    <p>北宋與遼國簽訂和約，雙方建立相對穩定的關係，維持一段時期的和平。</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="year">西元 1044 年</div>
+                    <h3>宋夏和議</h3>
+                    <p>北宋與西夏達成和議，雙方調整關係，邊境局勢一度趨於穩定。</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="year">西元 1069 年</div>
+                    <h3>王安石變法</h3>
+                    <p>宋神宗任用王安石推動改革，希望改善財政與軍事問題，但改革也引發朝廷內部不同意見。</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="year">西元 1127 年</div>
+                    <h3>靖康之變與南宋建立</h3>
+                    <p>金軍攻陷開封，徽宗、欽宗被俘，北宋滅亡。宋室南遷後建立南宋。</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="year">西元 1279 年</div>
+                    <h3>南宋滅亡</h3>
+                    <p>元軍擊敗南宋殘餘勢力，宋朝結束，中國進入元朝統治時期。</p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 制度與文化 -->
+        <section>
+            <div class="section-title">
+                <small>04 / CULTURE & DEVELOPMENT</small>
+                <h2>制度與文化</h2>
+                <p>城市經濟、科技發展與藝術生活</p>
+            </div>
+
+            <div class="culture-grid">
+
+                <div class="culture-card">
+                    <img src="songmarket.jpeg">
+                    <div class="card-content">
+                        <h3>商業與城市生活</h3>
+                        <p>
+                            宋代商品經濟發展，城市商業活動十分活躍。店鋪、酒樓、市集與娛樂活動豐富，市民生活也呈現多元樣貌。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="culture-card">
+                    <img src="songword.jpeg">
+                    <div class="card-content">
+                        <h3>活字印刷與科技</h3>
+                        <p>
+                            北宋畢昇發明泥活字印刷術，讓文字印刷有了新的方式。此外，指南針與火藥技術也在宋代持續發展並得到更多應用。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="culture-card">
+                    <img src="songpicture.jpeg">
+                    <div class="card-content">
+                        <h3>繪畫與文化藝術</h3>
+                        <p>
+                            宋代繪畫與陶瓷藝術具有重要地位，山水畫、花鳥畫及各地窯業皆有發展，呈現出細膩而多樣的藝術風格。
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 歷史影響 -->
+        <section>
+            <div class="section-title">
+                <small>05 / LEGACY</small>
+                <h2>宋朝的歷史影響</h2>
+                <p>商業與科技如何改變後世？</p>
+            </div>
+
+            <div class="legacy">
+                <p>
+                    宋朝在商業經濟、科技與文化藝術方面留下重要成果。城市市場的繁榮、海外貿易的發展，以及印刷技術的進步，都讓當時的社會生活與知識傳播呈現新的面貌。
+
+                    <br><br>
+
+                    此外，宋代的指南針、火藥與印刷技術持續發展，對後世科技與社會產生影響。宋代的繪畫、陶瓷與文學作品，也成為中國傳統藝術的重要文化資產。
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- 返回首頁 -->
+    <div class="back-home">
+        <p>探索更多朝代，繼續尋找歷史留下的痕跡。</p>
+        <a href="historyhome.html">返回歷史篇章 →</a>
+    </div>
+
+
+    <footer>
+        千年拾遺｜探索歷史，拾起被遺忘的故事
+    </footer>
+
+</body>
+</html>
