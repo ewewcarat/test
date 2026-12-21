@@ -1,0 +1,911 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>周朝｜千年拾遺</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #1E1D1C;
+            color: #E9E0D5;
+            font-family: Georgia, "Noto Serif TC", serif;
+            line-height: 1.8;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* 導覽列 */
+
+        header {
+            background-color: #211F1D;
+            padding: 22px 7%;
+            border-bottom: 1px solid #71402F;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            color: #D66C48;
+            letter-spacing: 4px;
+            font-size: 22px;
+        }
+
+        nav a {
+            color: #C6B9A9;
+            margin-left: 25px;
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+
+        nav a:hover {
+            color: #E47B50;
+        }
+
+        /* 主視覺 */
+
+        .hero {
+            min-height: 520px;
+            padding: 100px 12%;
+            display: flex;
+            align-items: center;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(25,22,20,0.95),
+                    rgba(25,22,20,0.7),
+                    rgba(25,22,20,0.3)
+                ),
+                url("images/zhou.jpg");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero-small {
+            color: #D66C48;
+            font-size: 13px;
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 68px;
+            letter-spacing: 12px;
+            font-weight: normal;
+            margin-bottom: 15px;
+        }
+
+        .hero-year {
+            color: #D8B58D;
+            letter-spacing: 3px;
+            font-size: 17px;
+            margin-bottom: 25px;
+        }
+
+        .hero p {
+            color: #D0C5B7;
+            font-size: 15px;
+            line-height: 2;
+        }
+
+        /* 主要內容 */
+
+        .container {
+            width: 80%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        section {
+            padding: 85px 0;
+            border-bottom: 1px solid #514638;
+        }
+
+        .section-title {
+            margin-bottom: 35px;
+        }
+
+        .section-title span {
+            color: #C87951;
+            font-size: 12px;
+            letter-spacing: 4px;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            font-weight: normal;
+            letter-spacing: 5px;
+            margin-top: 8px;
+        }
+
+        .section-title p {
+            color: #AFA395;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        /* 周朝介紹 */
+
+        .intro-content {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .intro-text p {
+            color: #C7B9A8;
+            margin-bottom: 18px;
+            text-align: justify;
+        }
+
+        .intro-image {
+            min-height: 300px;
+            background: url("zhou.jpg");
+            background-size: cover;
+            background-position: center;
+            border: 1px solid #71402F;
+        }
+
+        /* 西周與東周 */
+
+        .period-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .period-card {
+            background-color: #252321;
+            border: 1px solid #514638;
+            padding: 30px;
+            transition: 0.3s;
+        }
+
+        .period-card:hover {
+            border-color: #D66C48;
+            transform: translateY(-5px);
+        }
+
+        .period-card span {
+            color: #C87951;
+            font-size: 12px;
+            letter-spacing: 3px;
+        }
+
+        .period-card h3 {
+            font-size: 25px;
+            font-weight: normal;
+            color: #E0B18C;
+            margin: 12px 0;
+        }
+
+        .period-card .year {
+            color: #D8B58D;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .period-card p {
+            color: #BEB2A5;
+            font-size: 14px;
+        }
+
+        /* 歷史時間軸 */
+
+        .timeline {
+            border-left: 1px solid #A16A47;
+            margin-left: 12px;
+            padding-left: 35px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 38px;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -41px;
+            top: 9px;
+            width: 11px;
+            height: 11px;
+            background: #D66C48;
+            border-radius: 50%;
+        }
+
+        .timeline-year {
+            color: #D68A60;
+            font-size: 16px;
+            letter-spacing: 2px;
+        }
+
+        .timeline-item h3 {
+            font-size: 21px;
+            font-weight: normal;
+            margin: 5px 0;
+        }
+
+        .timeline-item p {
+            color: #AFA395;
+            font-size: 14px;
+        }
+
+        /* 制度與文化 */
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .feature-card {
+            background-color: #252321;
+            border: 1px solid #514638;
+            padding: 28px 23px;
+            min-height: 220px;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            border-color: #D66C48;
+            transform: translateY(-5px);
+        }
+
+        .feature-number {
+            color: #C87951;
+            font-size: 13px;
+            letter-spacing: 3px;
+        }
+
+        .feature-card h3 {
+            font-size: 21px;
+            font-weight: normal;
+            color: #E0B18C;
+            margin: 15px 0;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: #BEB2A5;
+        }
+
+        /* 思想文化 */
+
+        .culture {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 40px;
+            align-items: center;
+            background-color: #252321;
+            border: 1px solid #514638;
+            padding: 30px;
+        }
+
+        .culture img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .culture-text h3 {
+            font-size: 25px;
+            font-weight: normal;
+            color: #D8B58D;
+            margin-bottom: 15px;
+        }
+
+        .culture-text p {
+            color: #BEB2A5;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        /* 歷史影響 */
+
+        .ending {
+            text-align: center;
+            padding: 65px 12%;
+            background-color: #252321;
+            border: 1px solid #71402F;
+        }
+
+        .ending h2 {
+            font-size: 29px;
+            font-weight: normal;
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+        }
+
+        .ending p {
+            color: #BEB2A5;
+            max-width: 720px;
+            margin: auto;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 10px 28px;
+            border: 1px solid #C87951;
+            color: #D68A60;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .back-button:hover {
+            background-color: #C87951;
+            color: #1E1D1C;
+        }
+
+        /* 頁尾 */
+
+        footer {
+            background-color: #171615;
+            text-align: center;
+            padding: 35px;
+            color: #A99B8A;
+            font-size: 12px;
+            letter-spacing: 3px;
+        }
+
+        /* 手機版 */
+
+        @media (max-width: 768px) {
+
+            header {
+                padding: 18px 5%;
+            }
+
+            nav a {
+                margin-left: 10px;
+                font-size: 11px;
+            }
+
+            .hero {
+                padding: 75px 8%;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .container {
+                width: 88%;
+            }
+
+            .intro-content,
+            .culture {
+                grid-template-columns: 1fr;
+            }
+
+            .period-grid,
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- 導覽列 -->
+
+    <header>
+
+        <a href="historyhome.html">
+            <h2>千年拾遺.</h2>
+        </a>
+
+        <nav>
+            <a href="historyhome.html">首頁</a>
+            <a href="historychapter.html">歷史篇章</a>
+            <a href="historymystery.html">歷史謎團</a>
+        </nav>
+
+    </header>
+
+
+    <!-- 周朝主視覺 -->
+
+    <div class="hero">
+
+        <div class="hero-content">
+
+            <div class="hero-small">
+                THE ZHOU DYNASTY
+            </div>
+
+            <h1>周朝</h1>
+
+            <div class="hero-year">
+                約西元前 1046 年－西元前 256 年
+            </div>
+
+            <p>
+                從西周的分封秩序，到東周的諸侯爭霸，
+                周朝經歷了長達八百年的歷史變遷。
+                這段時期不僅改變了政治格局，
+                也孕育出影響後世深遠的思想與文化。
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <main class="container">
+
+
+        <!-- 王朝起源 -->
+
+        <section>
+
+            <div class="section-title">
+
+                <span>01 / THE BEGINNING</span>
+
+                <h2>王朝的建立</h2>
+
+                <p>從推翻商朝，到建立新的統治秩序</p>
+
+            </div>
+
+
+            <div class="intro-content">
+
+                <div class="intro-text">
+
+                    <p>
+                        周族原本活動於中國西部，
+                        在周文王與周武王的經營下逐漸強大。
+                        周武王聯合其他勢力，
+                        於牧野之戰擊敗商朝，建立周朝。
+                    </p>
+
+                    <p>
+                        周朝建立後，為了管理廣大的土地，
+                        周王室將土地與爵位分封給王族、
+                        功臣及先代貴族，形成分封制度。
+                    </p>
+
+                    <p>
+                        然而隨著時間推移，王室權力逐漸衰弱，
+                        各地諸侯勢力日益壯大，
+                        最終形成東周時期的諸侯爭霸局面。
+                    </p>
+
+                </div>
+
+                <div class="intro-image"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 西周與東周 -->
+
+        <section>
+
+            <div class="section-title">
+
+                <span>02 / WESTERN & EASTERN ZHOU</span>
+
+                <h2>西周與東周</h2>
+
+                <p>同一個王朝，卻有截然不同的歷史面貌</p>
+
+            </div>
+
+
+            <div class="period-grid">
+
+                <div class="period-card">
+
+                    <span>WESTERN ZHOU</span>
+
+                    <h3>西周</h3>
+
+                    <div class="year">
+                        約西元前 1046 年－前 771 年
+                    </div>
+
+                    <p>
+                        周朝建立初期，周王室透過分封制度
+                        管理各地諸侯，形成以王室為中心的
+                        政治秩序。此時期禮樂制度逐漸發展，
+                        成為周代文化的重要基礎。
+                    </p>
+
+                </div>
+
+
+                <div class="period-card">
+
+                    <span>EASTERN ZHOU</span>
+
+                    <h3>東周</h3>
+
+                    <div class="year">
+                        西元前 770 年－前 256 年
+                    </div>
+
+                    <p>
+                        周平王東遷洛邑後，周王室的實力
+                        大幅下降，諸侯勢力逐漸崛起。
+                        東周又分為春秋與戰國時期，
+                        各國競爭也促進思想與文化的發展。
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 歷史事件 -->
+
+        <section>
+
+            <div class="section-title">
+
+                <span>03 / HISTORICAL TIMELINE</span>
+
+                <h2>歷史的重要時刻</h2>
+
+                <p>周朝發展過程中的重要轉折</p>
+
+            </div>
+
+
+            <div class="timeline">
+
+                <div class="timeline-item">
+
+                    <div class="timeline-year">
+                        約西元前 1046 年
+                    </div>
+
+                    <h3>牧野之戰</h3>
+
+                    <p>
+                        周武王聯合諸侯擊敗商朝，
+                        建立周朝，開啟新的王朝時期。
+                    </p>
+
+                </div>
+
+
+                <div class="timeline-item">
+
+                    <div class="timeline-year">
+                        西周初期
+                    </div>
+
+                    <h3>分封制度建立</h3>
+
+                    <p>
+                        周王室將土地與爵位分封給王族、
+                        功臣及先代貴族，以維持各地統治。
+                    </p>
+
+                </div>
+
+
+                <div class="timeline-item">
+
+                    <div class="timeline-year">
+                        約西元前 841 年
+                    </div>
+
+                    <h3>國人暴動</h3>
+
+                    <p>
+                        周厲王統治期間發生國人暴動，
+                        周厲王出奔，政局由共和行政接管。
+                        此年也是中國歷史紀年中重要的分界點。
+                    </p>
+
+                </div>
+
+
+                <div class="timeline-item">
+
+                    <div class="timeline-year">
+                        西元前 770 年
+                    </div>
+
+                    <h3>周平王東遷</h3>
+
+                    <p>
+                        周平王將都城遷至洛邑，
+                        正式進入東周時期，
+                        周王室的影響力逐漸下降。
+                    </p>
+
+                </div>
+
+
+                <div class="timeline-item">
+
+                    <div class="timeline-year">
+                        東周時期
+                    </div>
+
+                    <h3>春秋戰國</h3>
+
+                    <p>
+                        諸侯國之間的競爭日益激烈，
+                        各國變法與改革並行，
+                        也出現百家爭鳴的思想盛況。
+                    </p>
+
+                </div>
+
+
+                <div class="timeline-item">
+
+                    <div class="timeline-year">
+                        西元前 256 年
+                    </div>
+
+                    <h3>周朝滅亡</h3>
+
+                    <p>
+                        秦國攻滅東周王室，
+                        周朝正式結束，秦國勢力逐漸擴大。
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 制度文化 -->
+
+        <section>
+
+            <div class="section-title">
+
+                <span>04 / SYSTEM & CULTURE</span>
+
+                <h2>周朝的制度與文化</h2>
+
+                <p>政治秩序、社會規範與思想發展</p>
+
+            </div>
+
+
+            <div class="feature-grid">
+
+                <div class="feature-card">
+
+                    <div class="feature-number">
+                        01 / POLITICS
+                    </div>
+
+                    <h3>分封制度</h3>
+
+                    <p>
+                        周王將土地與爵位分封給諸侯，
+                        讓諸侯協助管理地方，
+                        並承擔軍事與政治上的義務。
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <div class="feature-number">
+                        02 / FAMILY
+                    </div>
+
+                    <h3>宗法制度</h3>
+
+                    <p>
+                        以血緣關係與嫡長子繼承為核心，
+                        維繫王族與貴族之間的
+                        身分及繼承秩序。
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <div class="feature-number">
+                        03 / CULTURE
+                    </div>
+
+                    <h3>禮樂制度</h3>
+
+                    <p>
+                        透過禮儀與音樂規範社會秩序，
+                        並展現不同身分階層的
+                        社會地位與權力。
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <div class="feature-number">
+                        04 / ECONOMY
+                    </div>
+
+                    <h3>井田制度</h3>
+
+                    <p>
+                        傳統文獻中記載的土地制度，
+                        以土地分配與共同耕作為概念，
+                        反映周代土地管理的理想模式。
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <div class="feature-number">
+                        05 / BRONZE
+                    </div>
+
+                    <h3>青銅器文化</h3>
+
+                    <p>
+                        青銅器除了作為祭祀與禮儀用品，
+                        也常刻有銘文，記錄冊命、
+                        戰爭與重要事件。
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <div class="feature-number">
+                        06 / THOUGHT
+                    </div>
+
+                    <h3>百家爭鳴</h3>
+
+                    <p>
+                        春秋戰國時期思想蓬勃發展，
+                        儒家、道家、墨家、法家等學派
+                        提出不同的政治與社會主張。
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 思想文化專題 -->
+
+        <section>
+
+            <div class="section-title">
+
+                <span>05 / THE AGE OF THOUGHT</span>
+
+                <h2>思想百家的時代</h2>
+
+                <p>不同學派，提出不同的治國與處世理念</p>
+
+            </div>
+
+
+            <div class="culture">
+
+                <img src="zhoupoem.jpeg">
+
+                <div class="culture-text">
+
+                    <h3>百家爭鳴</h3>
+
+                    <p>
+                        春秋戰國時期，周王室逐漸衰弱，
+                        各諸侯國為了強化自身實力，
+                        積極尋求治國與改革的方法。
+                    </p>
+
+                    <p>
+                        在這樣的時代背景下，
+                        各種思想學派相繼出現，
+                        形成思想交流與辯論的盛況。
+                    </p>
+
+                    <p>
+                        儒家重視仁與禮，道家強調自然與無為，
+                        墨家提倡兼愛與非攻，
+                        法家則重視制度與法令。
+                        這些思想對後世中國文化產生深遠影響。
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 歷史影響 -->
+
+        <section>
+
+            <div class="ending">
+
+                <div class="section-title">
+
+                    <span>06 / HISTORICAL LEGACY</span>
+
+                    <h2>制度與思想的延續</h2>
+
+                </div>
+
+                <p>
+                    周朝雖然最終走向衰亡，
+                    卻留下影響後世深遠的政治制度與文化思想。
+                    從分封、宗法與禮樂制度，
+                    到春秋戰國時期的諸子百家，
+                    都成為理解中國古代社會的重要線索。
+                </p>
+
+                <a href="historyhome.html" class="back-button">
+                    返回首頁 →
+                </a>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- 頁尾 -->
+
+    <footer>
+
+        <p>千年拾遺</p>
+
+        <p>CHRONICLES OF CHINA</p>
+
+    </footer>
+
+
+</body>
+
+</html>

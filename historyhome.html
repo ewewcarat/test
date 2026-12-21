@@ -1,0 +1,776 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="utf-8">
+<title>千年拾遺｜CHRONICLES OF CHINA</title>
+
+<style>
+
+/* 全網站設定 */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #1E1D1C;
+    color: #E9E0D5;
+    font-family: Georgia, "Noto Serif TC", serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* 導覽列 */
+
+header {
+    background-color: #211F1D;
+    padding: 22px 5%;
+    border-bottom: 1px solid #71402F;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 {
+    color: #D66C48;
+    letter-spacing: 4px;
+    margin: 0;
+}
+
+nav a {
+    color: #C6B9A9;
+    margin-left: 25px;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+nav a:hover {
+    color: #E47B50;
+}
+
+/* 首頁主視覺 */
+
+.hero {
+    padding: 55px 7%;
+    text-align: center;
+    background:
+        linear-gradient(rgba(25,22,20,0.7),
+        rgba(25,22,20,0.9)),
+        url("images/hero.jpg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero p {
+    color: #C87951;
+    letter-spacing: 5px;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    letter-spacing: 10px;
+    margin: 25px 0;
+}
+
+.hero .intro {
+    color: #C7B9A8;
+    letter-spacing: 2px;
+    line-height: 2;
+}
+
+/* 三欄展示區 */
+
+.container {
+    max-width: 1500px;
+    margin: auto;
+    padding: 30px 3%;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 18px;
+    align-items: stretch;
+}
+
+/* 卡片設定 */
+
+.card {
+    border: 1px solid #77716A;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #252321;
+    position: relative;
+    height: 100%;
+}
+
+.card-header {
+    padding: 15px 20px;
+    border-bottom: 1px solid #713F32;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-header h3 {
+    color: #D66C48;
+    letter-spacing: 3px;
+    margin: 0;
+}
+
+.card-header a {
+    color: #D66C48;
+    font-size: 11px;
+}
+
+.card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-body {
+    padding: 20px;
+}
+
+.card-body .number {
+    color: #D66C48;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.card-body h2 {
+    font-size: 27px;
+    margin: 10px 0;
+    letter-spacing: 4px;
+}
+
+.card-body p {
+    color: #BEB2A5;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.card-body a {
+    color: #D66C48;
+    font-size: 12px;
+}
+
+/* 中間主要展示區 */
+
+.main-card {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.main-image {
+    position: relative;
+}
+
+.main-image img {
+    height: 430px;
+    opacity: 0.85;
+}
+
+.main-info {
+    position: absolute;
+    top: 35px;
+    left: 35px;
+    width: 43%;
+    z-index: 2;
+	background: rgba(255, 255, 255, 0.88);
+    padding: 25px;
+    border-radius: 8px;
+}
+
+.main-info .number {
+    color: #A9563C;
+    letter-spacing: 4px;
+}
+
+.main-info h2 {
+    font-size: 42px;
+    letter-spacing: 7px;
+    margin: 25px 0 10px;
+	color: #292321;
+}
+
+.main-info .year {
+    color: #956044;
+}
+
+.main-info p {
+    font-size: 13px;
+    line-height: 2;
+    color: #51443B;
+}
+
+.main-info a {
+    display: inline-block;
+    color: #A9563C;
+    border-bottom: 1px solid #A9563C;
+    padding-bottom: 6px;
+    margin-top: 10px;
+    font-size: 12px;
+}
+
+/* 時間軸 */
+
+.timeline {
+    padding: 20px 25px 25px;
+    background-color: #211F1D;
+}
+
+.timeline-title {
+    color: #D66C48;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+/* 時間軸進度線 */
+
+.timeline-line {
+    position: relative;
+    height: 3px;
+    background-color: #5A5149;
+    margin: 15px 0 20px;
+}
+
+.timeline-progress {
+    position: absolute;
+    height: 3px;
+    width: 0%;
+    background-color: #E66F48;
+    transition: width 0.3s;
+}
+
+/* 時間軸節點 */
+
+.timeline-items {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+}
+
+.timeline-item {
+    position: relative;
+    cursor: pointer;
+    border-left: 1px solid #754334;
+    padding: 5px 5px 5px 9px;
+    background: none;
+    color: #BEB2A5;
+    text-align: left;
+    font-family: inherit;
+}
+
+.timeline-item:hover,
+.timeline-item.active {
+    color: #E67B52;
+}
+
+.timeline-item strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.timeline-item small {
+    font-size: 10px;
+    color: #8D8379;
+}
+
+.timeline-item.active strong {
+    color: #E77B50;
+}
+
+/* 頁尾 */
+
+footer {
+    background-color: #171615;
+    border-top: 1px solid #754334;
+    text-align: center;
+    padding: 35px;
+    color: #A99B8A;
+    letter-spacing: 3px;
+}
+
+footer a {
+    color: #D66C48;
+}
+
+/* 外加的手機版 */
+
+@media (max-width: 900px) {
+
+    .gallery {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .main-card {
+        grid-column: 1 / 3;
+        grid-row: 1;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    header {
+        display: block;
+    }
+
+    nav {
+        margin-top: 20px;
+    }
+
+    nav a {
+        margin: 5px;
+        font-size: 11px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .main-card {
+        grid-column: 1;
+    }
+
+    .main-info {
+        left: 15px;
+        top: 15px;
+        width: 65%;
+    }
+
+    .main-info h2 {
+        font-size: 25px;
+    }
+
+    .main-image img {
+        height: 380px;
+    }
+
+    .timeline-items {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- 導覽列] -->
+
+<header id="top">
+
+    <h2>千年拾遺.</h2>
+
+    <nav>
+
+        <a href="historyhome.html">首頁</a>
+
+        <a href="historychapter.html">歷史篇章</a>
+
+        <a href="historymystery.html">未解之謎</a>
+		
+		<a href="reflection.html">個人心得</a>
+
+    </nav>
+
+</header>
+
+<!-- 首頁內容 -->
+
+<div class="hero">
+
+    <p>CHRONICLES OF CHINA</p>
+
+    <h1>千年拾遺</h1>
+
+    <div class="intro">
+        穿越歷史長河，探索朝代更迭。<br>
+        尋找那些被時間隱藏的故事與謎團。
+    </div>
+
+</div>
+
+
+<!-- 三欄歷史展示區 -->
+
+<div class="container">
+
+<div class="gallery">
+
+
+    <!-- 左側：歷史篇章 -->
+
+    <div class="side-card">
+
+        <div class="card">
+
+            <div class="card-header"><h3>歷史篇章</h3></div>
+
+            <img src="tang.jpg">
+
+            <div class="card-body">
+
+                <span class="number">HISTORY 01</span>
+
+                <h2>帝國興衰</h2>
+
+                <p>
+                    從王朝的建立到帝國的滅亡，
+                    每一段歷史都留下不同的痕跡。
+                </p>
+
+                <a href="historychapter.html">
+                    EXPLORE MORE →
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- 中間：千年拾遺 -->
+
+    <div class="card main-card">
+
+        <div class="card-header"><h3>千年拾遺</h3></div>
+
+
+        <!-- 主要歷史圖片 -->
+
+        <div class="main-image">
+
+            <img
+                id="mainImage"
+                src="shang.jpg"
+                >
+
+            <div class="main-info">
+
+                <span class="number" id="mainNumber">
+                    HISTORY 01
+                </span>
+
+                <h2 id="mainName">
+                    商朝
+                </h2>
+
+                <p class="year" id="mainYear">
+                    約前1600－前1046年
+                </p>
+
+                <p id="mainDescription">
+                    商朝留下了甲骨文與青銅器等重要文化遺產，
+                    為研究早期中國歷史提供珍貴資料。
+                </p>
+
+                <a href="shang.html" id="mainExploreLink">
+    探索此時代 →
+</a>
+                   
+
+            </div>
+
+        </div>
+
+
+        <!-- 朝代互動時間軸 -->
+
+        <div class="timeline" id="timeline">
+
+            <div class="timeline-title">
+                CHINESE DYNASTY TIMELINE
+            </div>
+
+            <div class="timeline-line">
+
+                <div
+                    class="timeline-progress"
+                    id="timelineProgress">
+                </div>
+
+            </div>
+
+
+            <div class="timeline-items">
+
+                <button
+                    class="timeline-item active"
+                    onclick="changeDynasty(0)">
+
+                    <strong>商朝</strong>
+                    <small>約前1600－前1046</small>
+
+                </button>
+
+
+                <button
+                    class="timeline-item"
+                    onclick="changeDynasty(1)">
+
+                    <strong>周朝</strong>
+                    <small>前1046－前256</small>
+
+                </button>
+
+
+                <button
+                    class="timeline-item"
+                    onclick="changeDynasty(2)">
+
+                    <strong>秦朝</strong>
+                    <small>前221－前206</small>
+
+                </button>
+
+
+                <button
+                    class="timeline-item"
+                    onclick="changeDynasty(3)">
+
+                    <strong>漢朝</strong>
+                    <small>前202－220</small>
+
+                </button>
+
+
+                <button
+                    class="timeline-item"
+                    onclick="changeDynasty(4)">
+
+                    <strong>唐朝</strong>
+                    <small>618－907</small>
+
+                </button>
+
+
+                <button
+                    class="timeline-item"
+                    onclick="changeDynasty(5)">
+
+                    <strong>宋朝</strong>
+                    <small>960－1279</small>
+
+                </button>
+
+
+                <button
+                    class="timeline-item"
+                    onclick="changeDynasty(6)">
+
+                    <strong>明清</strong>
+                    <small>1368－1912</small>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- 右側：歷史謎團 -->
+
+    <div class="side-card">
+
+        <div class="card">
+
+            <div class="card-header">
+
+                <h3>歷史謎團</h3>
+
+            </div>
+
+            <img src="QinShiHuang.jpg">
+
+            <div class="card-body">
+
+                <span class="number">MYSTERY 01</span>
+
+                <h2>秦始皇陵</h2>
+
+                <p>
+                    千年帝陵深處究竟隱藏著什麼？
+                    為何至今仍未全面開挖？
+                </p>
+
+                <a href="historymystery.html">
+                    DISCOVER MORE →
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+</div>
+
+
+<!-- 頁尾 -->
+
+<footer>
+
+    <p>千年拾遺</p>
+
+    <p>CHRONICLES OF CHINA</p>
+
+    <a href="#top">BACK TO TOP ↑</a>
+
+</footer>
+
+
+<!-- 時間軸互動功能 -->
+<!--這邊用javascript來做互動-->
+
+<script>
+
+function changeDynasty(number) {
+
+    var names = [
+        "商朝",
+        "周朝",
+        "秦朝",
+        "漢朝",
+        "唐朝",
+        "宋朝",
+        "明清"
+    ];
+
+
+    var years = [
+        "約前1600－前1046年",
+        "前1046－前256年",
+        "前221－前206年",
+        "前202－西元220年",
+        "618－907年",
+        "960－1279年",
+        "1368－1912年"
+    ];
+
+
+    var descriptions = [
+
+        "商朝留下了甲骨文與青銅器等重要文化遺產，為研究早期中國歷史提供珍貴資料。",
+
+        "周朝分為西周與東周，春秋戰國時期出現百家爭鳴的文化盛況。",
+
+        "秦始皇統一六國，建立中國第一個大一統帝國，也留下許多歷史謎團。",
+
+        "漢朝國力興盛，絲綢之路逐漸發展，對中國後世文化與制度產生深遠影響。",
+
+        "唐朝文化繁盛，長安成為重要的國際都市，與許多國家有密切交流。",
+
+        "宋朝商業與科技發展蓬勃，活字印刷術也在這個時期出現。",
+
+        "明清時期留下許多重要的建築、文物與歷史故事。"
+
+    ];
+
+
+    var images = [
+
+        "shang.jpg",
+        "zhou.jpg",
+        "qin.jpg",
+        "han.jpeg",
+        "tang.jpg",
+        "song.jpeg",
+        "mingqing.jpg"
+
+    ];
+
+// 各朝代的獨立頁面
+
+var links = [
+
+    "shang.html",
+    "zhou.html",
+    "qin.html",
+    "han.html",
+    "tang.html",
+    "song.html",
+    "mingqing.html"
+
+];
+
+// 探索此時代的個別內容
+
+document.getElementById("mainExploreLink").href =
+    links[number];
+
+
+    // 用來更新歷史文字
+
+    document.getElementById("mainName").innerHTML =
+        names[number];
+
+    document.getElementById("mainYear").innerHTML =
+        years[number];
+
+    document.getElementById("mainDescription").innerHTML =
+        descriptions[number];
+
+    document.getElementById("mainImage").src =
+        images[number];
+
+    document.getElementById("mainNumber").innerHTML =
+        "HISTORY 0" + (number + 1);
+
+
+    // 用來更新時間軸進度
+
+    document.getElementById("timelineProgress").style.width =
+        (number / 6 * 100) + "%";
+
+
+    // 這個用來更新目前選擇的朝代
+
+    var items = document.getElementsByClassName("timeline-item");
+
+    for (var i = 0; i < items.length; i++) {
+
+        items[i].classList.remove("active");
+
+    }
+
+    items[number].classList.add("active");
+
+}
+
+</script>
+
+
+</body>
+
+</html>
